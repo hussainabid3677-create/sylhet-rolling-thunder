@@ -6478,7 +6478,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   /* ---------- SRT Intra Bid Solo Tournament ---------- */
   var SO_NAME = 'SRT- Intra Bid Solo Tournament';
   var SO_RULES = "match /soloRegs/{id} {\n  allow create: if request.resource.data.name is string\n    && request.resource.data.name.size() < 40;\n  allow read, update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
-  var soSt = { tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false };
+  var soSt = { tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
   function soData() { return Object.assign({ regOpen: true, players: [], started: false, groupSize: 4, qual: 2, nextTotal: null, rounds: [], champion: null }, (S.leagues && S.leagues.solo) || {}); }
   function soSave(patch, msg) {
     var d = Object.assign({}, soData(), patch); d.updatedAt = Date.now();
@@ -6517,25 +6517,61 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   function soNum(label, val, ph) { var i = h('input', { type: 'number', inputmode: 'numeric', min: '1', max: '999', value: val == null ? '' : String(val), placeholder: ph || '' }); return [h('label', null, label, i), i]; }
   function soSetFx(no, id, x, y) {
     soSt.fx = null;
+    if (x != null) soSt.reps.filter(function (z) { return z.rn === no && z.fx === id; }).forEach(function (z) { S.db.collection('soloScores').doc(z.id).delete().catch(function () {}); });
     var rs = soData().rounds.map(function (r) { return r.no !== no ? r : Object.assign({}, r, { fixtures: r.fixtures.map(function (f) { return f.id === id ? Object.assign({}, f, { hs: x, as: y }) : f; }) }); });
     soSave({ rounds: rs }, x == null ? 'Result cleared' : 'Result saved');
   }
-  function soFx(r, f, pm) {
+  function soFind(d, rn, id) { var r = d.rounds.filter(function (x) { return x.no === rn; })[0]; if (!r) return null; var f = r.fixtures.filter(function (x) { return x.id === id; })[0]; return f ? { r: r, f: f } : null; }
+  function soListenReps() {
+    if (!S.db || soSt.repOn) return; soSt.repOn = true;
+    S.db.collection('soloScores').onSnapshot(function (q) {
+      soSt.reps = q.docs.map(function (x) { var v = x.data(); v.id = x.id; return v; });
+      if (S.tab === 'tournament' && lgSt.sel === 'solo') renderView();
+    }, function (e) { console.error(e); });
+  }
+  function soReport(no, id, x, y) {
+    soSt.fx = null;
+    S.db.collection('soloScores').add({ rn: no, fx: id, hs: x, as: y, ts: Date.now() }).then(function () { toast('Score sent. Admin will confirm it.'); }).catch(function (e) { console.error(e); toast('Could not send the score. Try again later.'); });
+    renderView();
+  }
+  function soFx(r, f, pm, mine) {
     var A = pm[f.h], B = pm[f.a]; if (!A || !B) return null;
-    var done = f.hs != null && f.as != null, row = h('div', { class: 'lg-fx' + (done ? ' done' : '') + (S.canWrite ? ' adm' : '') });
+    var done = f.hs != null && f.as != null, can = S.canWrite || (mine && !done), key = (mine ? 'm' : 'g') + f.id, rep = null;
+    soSt.reps.forEach(function (x) { if (x.rn === r.no && x.fx === f.id && (!rep || x.ts > rep.ts)) rep = x; });
+    var row = h('div', { class: 'lg-fx' + (done ? ' done' : '') + (can ? ' adm' : '') });
     var tA = h('span', { class: 'lg-tm h' }, h('em', null, A.name), lgAv(A, 30)), tB = h('span', { class: 'lg-tm a' }, lgAv(B, 30), h('em', null, B.name));
-    if (S.canWrite && soSt.fx === f.id) {
+    if (can && soSt.fx === key) {
       var a = h('input', { type: 'number', inputmode: 'numeric', min: '0', max: '99', value: done ? String(f.hs) : '' }), b = h('input', { type: 'number', inputmode: 'numeric', min: '0', max: '99', value: done ? String(f.as) : '' });
       row.append(tA, h('span', { class: 'lg-sc ed' }, a, h('i', null, '–'), b), tB);
       row.append(h('div', { class: 'lg-edact' },
-        h('button', { type: 'button', class: 'btn', onclick: function () { var x = parseInt(a.value, 10), y = parseInt(b.value, 10); if (!(x >= 0 && y >= 0)) { toast('Enter both scores'); return; } soSetFx(r.no, f.id, x, y); } }, 'Save result'),
-        done ? h('button', { type: 'button', class: 'btn ghost', onclick: function () { soSetFx(r.no, f.id, null, null); } }, 'Clear') : null,
+        h('button', { type: 'button', class: 'btn', onclick: function () { var x = parseInt(a.value, 10), y = parseInt(b.value, 10); if (!(x >= 0 && y >= 0)) { toast('Enter both scores'); return; } if (S.canWrite) soSetFx(r.no, f.id, x, y); else soReport(r.no, f.id, x, y); } }, S.canWrite ? 'Save result' : 'Submit score'),
+        S.canWrite && done ? h('button', { type: 'button', class: 'btn ghost', onclick: function () { soSetFx(r.no, f.id, null, null); } }, 'Clear') : null,
         h('button', { type: 'button', class: 'btn ghost', onclick: function () { soSt.fx = null; renderView(); } }, 'Cancel')));
       return row;
     }
     row.append(tA, h('span', { class: 'lg-sc' }, done ? f.hs + ' – ' + f.as : 'vs'), tB);
-    if (S.canWrite) { row.setAttribute('role', 'button'); row.tabIndex = 0; row.onclick = function () { soSt.fx = f.id; renderView(); }; }
+    if (rep && !done) row.append(h('div', { class: 'lg-key', style: 'flex-basis:100%;width:100%;text-align:center' }, 'Pending: ' + rep.hs + ' – ' + rep.as + ' (waiting for admin)'));
+    else if (mine && !done) row.append(h('div', { class: 'lg-key', style: 'flex-basis:100%;width:100%;text-align:center' }, 'Tap to submit the score'));
+    if (can) { row.setAttribute('role', 'button'); row.tabIndex = 0; row.onclick = function () { soSt.fx = key; renderView(); }; }
     return row;
+  }
+  function soFill(box, d) {
+    box.replaceChildren();
+    var q = String(soSt.q || '').trim().toLowerCase(); if (!q || !d.rounds.length) return;
+    var r = d.rounds[d.rounds.length - 1], pm = {}; d.players.forEach(function (p) { pm[p.id] = p; });
+    var hits = d.players.filter(function (p) { return String(p.name).toLowerCase().indexOf(q) >= 0; }).slice(0, 6);
+    if (!hits.length) { box.append(h('div', { class: 'ns-empty' }, 'No player found.')); return; }
+    hits.forEach(function (p) {
+      var g = r.groups.filter(function (x) { return x.ids.indexOf(p.id) >= 0; })[0];
+      var card = h('div', { class: 'lg-card' }, h('h4', null, p.name + (g ? ' · ' + g.name + ' · Round ' + r.no : '')));
+      if (!g) card.append(h('div', { class: 'ns-empty' }, 'Not in Round ' + r.no + ' (did not qualify).'));
+      else {
+        var st = soStand(r, g), pos = st.map(function (x) { return x.id; }).indexOf(p.id), me = st[pos];
+        card.append(h('p', { class: 'lg-key' }, 'Position ' + (pos + 1) + ' · ' + me.pts + ' pts · ' + me.p + ' played'));
+        r.fixtures.filter(function (f) { return f.g === g.id && (f.h === p.id || f.a === p.id); }).forEach(function (f) { var row = soFx(r, f, pm, true); if (row) card.append(row); });
+      }
+      box.append(card);
+    });
   }
   function soHome(d) {
     var box = h('div', { class: 'lg-mg' });
@@ -6576,6 +6612,17 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     d.players.forEach(function (p) { have[String(p.name).toLowerCase()] = 1; });
     var pend = soSt.regs.filter(function (r) { return !have[String(r.name).toLowerCase()]; });
     var mk = function (r) { return { id: 's' + r.id, name: r.name }; };
+    if (soSt.reps.length) {
+      var cp = h('div', { class: 'lg-card' }, h('h4', null, 'Pending scores (' + soSt.reps.length + ')')), pm0 = {};
+      d.players.forEach(function (p) { pm0[p.id] = p; });
+      soSt.reps.slice().sort(function (a, b) { return a.ts - b.ts; }).forEach(function (x) {
+        var fd = soFind(d, x.rn, x.fx), lab = fd && pm0[fd.f.h] && pm0[fd.f.a] ? pm0[fd.f.h].name + ' ' + x.hs + ' – ' + x.as + ' ' + pm0[fd.f.a].name : 'Old match';
+        cp.append(h('div', { class: 'lg-pr' }, h('em', null, lab),
+          fd ? h('button', { type: 'button', class: 'btn', onclick: function () { soSetFx(x.rn, x.fx, x.hs, x.as); } }, 'Approve') : null,
+          h('button', { type: 'button', class: 'lg-x', 'aria-label': 'Reject', onclick: function () { S.db.collection('soloScores').doc(x.id).delete(); } }, icoEl('x', 16))));
+      });
+      box.append(cp);
+    }
     var c1 = h('div', { class: 'lg-card' }, h('h4', null, 'Registration · ' + (d.regOpen ? 'OPEN' : 'CLOSED')),
       h('button', { type: 'button', class: 'btn', onclick: function () { soSave({ regOpen: !d.regOpen }, d.regOpen ? 'Registration closed' : 'Registration opened'); } }, d.regOpen ? 'Close registration' : 'Open registration'));
     if (soSt.regsErr) c1.append(h('div', { class: 'notice' }, 'Registrations did not load. Publish this Firestore rule:'), h('pre', { class: 'lg-rules' }, SO_RULES));
@@ -6626,13 +6673,18 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     return box;
   }
   function soRoot() {
-    var d = soData(), root = h('div', { class: 'lg-main' }); soListen();
+    var d = soData(), root = h('div', { class: 'lg-main' }); soListen(); soListenReps();
     var st = d.champion ? 'Finished' : d.started ? 'Round ' + d.rounds.length : d.regOpen ? 'Open' : 'Closed';
     root.append(h('section', { class: 'lg-hero' }, h('div', { class: 'lg-k' }, 'SRT · INTRA BID'), h('h2', null, SO_NAME),
       h('p', null, d.started ? 'Group rounds · top players advance' : 'Unlimited registration · admin closes it when enough players join'),
       h('div', { class: 'lg-st' }, h('b', null, String(d.players.length), h('small', null, 'Players')), h('b', null, String(d.rounds.length), h('small', null, 'Rounds')), h('b', null, st, h('small', null, 'Status')))));
     if (lgSt.err) { root.append(h('div', { class: 'notice' }, 'Data did not load. Check the Firestore rules.')); return root; }
     if (!lgSt.loaded) { root.append(h('div', { class: 'ns-empty' }, 'Loading…')); return root; }
+    if (d.started) {
+      var sin = h('input', { type: 'search', placeholder: 'Search your name to find your matches', value: soSt.q || '' }), sres = h('div', { class: 'lg-mg' });
+      sin.oninput = function () { soSt.q = sin.value; soFill(sres, d); };
+      soFill(sres, d); root.append(h('div', { class: 'lg-card' }, h('h4', null, 'My matches'), sin), sres);
+    }
     var tabs = [['home', 'Register'], ['rounds', 'Rounds']]; if (S.canWrite) tabs.push(['manage', 'Manage']);
     var cur = soSt.tab; if (cur === 'manage' && !S.canWrite) cur = 'home';
     var bar = h('div', { class: 'lg-tabs', role: 'tablist' });

@@ -1733,6 +1733,8 @@ h2,.home-section-head h2{letter-spacing:.02em}
 .lg-card input,.lg-card select{padding:11px;border-radius:10px;border:1px solid rgba(255,200,87,.22);background:#1B1510;color:var(--ink);font-size:16px}
 .lg-prev{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #FFC857}
 .lg-plist{display:flex;flex-direction:column;gap:6px}.lg-pr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;background:#16110C}.lg-pr em{flex:1;font-style:normal;font-weight:600}
+.lg-pi{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.lg-pi em{flex:none}.lg-pi small{display:block;font-size:12px;line-height:1.35;color:var(--muted);word-break:break-all}.lg-pi small b{color:#FFD27A;font-weight:600}.lg-pi small.no{opacity:.65;font-style:italic}
+.lg-info-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.lg-card input.bad{border-color:#ff6b6b}
 .lg-x{border:0;background:transparent;color:#ff7a6b;padding:6px;border-radius:8px}
 .lg-rules{white-space:pre-wrap;font-size:12px;padding:12px;border-radius:10px;background:#14110B;border:1px solid rgba(255,200,87,.2);color:#E9D7B0}
 .lg-main{display:flex;flex-direction:column;gap:14px}
@@ -6341,7 +6343,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     });
   }
   function lgHub() {
-    var items = [['auction', 'Auction', 'Tournament', 'trophy'], ['main', 'Main Team', 'League', 'users'], ['academy', 'Academy', 'League', 'spark'], ['solo', 'Intra Bid', 'Solo Tournament', 'medal']];
+    var items = [['auction', 'Auction', 'Tournament', 'trophy'], ['main', 'Main Team', 'League', 'users'], ['academy', 'Academy', 'League', 'spark'], ['solo', 'Intra', 'Solo Tournament', 'medal']];
     var wrap = h('div', { class: 'lg-hub', role: 'tablist' });
     items.forEach(function (it) {
       var on = lgSt.sel === it[0];
@@ -6475,10 +6477,51 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     else root.append(cur === 'fixtures' ? lgFixturesView(k, d) : lgTableView(k, d));
     return root;
   }
-  /* ---------- SRT Intra Bid Solo Tournament ---------- */
-  var SO_NAME = 'SRT- Intra Bid Solo Tournament';
+  /* ---------- SRT Intra Solo Tournament ---------- */
+  var SO_NAME = 'SRT- Intra Solo Tournament';
   var SO_RULES = "match /soloRegs/{id} {\n  allow create: if request.resource.data.name is string\n    && request.resource.data.name.size() < 40;\n  allow read, update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
-  var soSt = { tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
+  var soSt = { info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
+  var SO_INFO_RULES = "match /soloInfo/{id} {\n  allow read: if true;\n  allow create: if request.resource.data.uid is string\n    && request.resource.data.uid.size() > 0 && request.resource.data.uid.size() < 41\n    && request.resource.data.dev is string\n    && request.resource.data.dev.size() > 0 && request.resource.data.dev.size() < 41;\n  allow update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
+  function soListenInfo() {
+    if (!S.db || soSt.infoOn) return; soSt.infoOn = true;
+    S.db.collection('soloInfo').onSnapshot(function (q) {
+      var m = {}; q.docs.forEach(function (x) { m[x.id] = x.data(); });
+      soSt.info = m; soSt.infoErr = false;
+      if (S.tab === 'tournament' && lgSt.sel === 'solo' && !soSt.typing) renderView();
+    }, function (e) { console.error(e); soSt.infoErr = true; soSt.infoOn = false; });
+  }
+  function soInfoLine(p) {
+    var i = soSt.info[p.id];
+    if (!i) return h('small', { class: 'no' }, 'Info not given yet');
+    return h('small', null, h('b', null, 'User ID: '), i.uid, ' · ', h('b', null, 'Device: '), i.dev);
+  }
+  function soInfoCard(d) {
+    var left = d.players.filter(function (p) { return !soSt.info[p.id]; }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'en'); });
+    var card = h('div', { class: 'lg-card' }, h('h4', null, 'Player Info'));
+    if (soSt.infoErr) { card.append(h('div', { class: 'notice' }, 'Player info is not on yet. It will start once the admin updates Firestore rules.')); if (S.canWrite) card.append(h('pre', { class: 'lg-rules' }, SO_INFO_RULES)); return card; }
+    if (!d.players.length) { card.append(h('p', { class: 'lg-info-note' }, 'Players can add their info here after the admin confirms their registration.')); return card; }
+    if (!left.length) { card.append(h('div', { class: 'ns-empty' }, 'All confirmed players have given their info. ✅')); card.append(h('p', { class: 'lg-info-note' }, 'Wrong info? Please contact the admin to correct it.')); return card; }
+    var sel = h('select', null, h('option', { value: '' }, 'Choose your name'));
+    left.forEach(function (p) { sel.append(h('option', { value: p.id }, p.name)); });
+    var uid = h('input', { type: 'text', maxlength: '40', placeholder: 'Your eFootball User ID', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+    var dev = h('input', { type: 'text', maxlength: '40', placeholder: 'e.g. iPhone 13 / Samsung A54 / PS5', autocomplete: 'off' });
+    [sel, uid, dev].forEach(function (el) { el.onfocus = function () { soSt.typing = true; }; el.onblur = function () { soSt.typing = false; }; });
+    card.append(
+      h('p', { class: 'lg-info-note' }, 'Confirmed players: choose your name and give your info. It is shown to all players so opponents can find you. You can submit only once, so check it carefully.'),
+      h('label', null, 'Your name', sel), h('label', null, 'User Id', uid), h('label', null, 'Device', dev),
+      h('button', { type: 'button', class: 'btn', onclick: function () {
+        var pid = sel.value, u = String(uid.value || '').trim(), dv = String(dev.value || '').trim();
+        if (!pid) { toast('Choose your name'); return; }
+        if (!u) { toast('Enter your User Id'); return; }
+        if (!dv) { toast('Enter your device'); return; }
+        if (soSt.info[pid] || soSt.infoBusy) { toast('Info already given'); return; }
+        soSt.infoBusy = true;
+        S.db.collection('soloInfo').doc(pid).set({ uid: u, dev: dv, ts: Date.now() }).then(function () {
+          soSt.infoBusy = false; soSt.typing = false; soSt.info[pid] = { uid: u, dev: dv }; toast('Info saved ✅'); renderView();
+        }).catch(function (e) { soSt.infoBusy = false; console.error(e); toast('Could not save. It may already be given. Contact the admin.'); });
+      } }, 'Submit info'));
+    return card;
+  }
   function soData() { return Object.assign({ regOpen: true, players: [], started: false, groupSize: 4, qual: 2, nextTotal: null, rounds: [], champion: null }, (S.leagues && S.leagues.solo) || {}); }
   function soSave(patch, msg) {
     var d = Object.assign({}, soData(), patch); d.updatedAt = Date.now();
@@ -6585,7 +6628,8 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
         } }, 'Register now')));
       } else box.append(h('div', { class: 'notice' }, 'Registration is closed.'));
     }
-    var list = h('div', { class: 'lg-plist' }); d.players.forEach(function (p) { list.append(h('div', { class: 'lg-pr' }, lgAv(p, 34), h('em', null, p.name))); });
+    box.append(soInfoCard(d));
+    var list = h('div', { class: 'lg-plist' }); d.players.forEach(function (p) { list.append(h('div', { class: 'lg-pr' }, lgAv(p, 34), h('div', { class: 'lg-pi' }, h('em', null, p.name), soInfoLine(p)))); });
     box.append(h('div', { class: 'lg-card' }, h('h4', null, 'Confirmed players (' + d.players.length + ')'), d.players.length ? list : h('div', { class: 'ns-empty' }, 'No confirmed players yet.')));
     return box;
   }
@@ -6640,7 +6684,13 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     } }, 'Add')));
     var pl = h('div', { class: 'lg-plist' });
     d.players.forEach(function (p) {
-      pl.append(h('div', { class: 'lg-pr' }, lgAv(p, 34), h('em', null, p.name), d.started ? null : h('button', { type: 'button', class: 'lg-x', 'aria-label': 'Remove ' + p.name, onclick: function () { soSave({ players: d.players.filter(function (q) { return q.id !== p.id; }) }, 'Removed'); } }, icoEl('x', 16))));
+      pl.append(h('div', { class: 'lg-pr' }, lgAv(p, 34), h('div', { class: 'lg-pi' }, h('em', null, p.name), soInfoLine(p)),
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () {
+          var o = soSt.info[p.id] || {}, u = window.prompt('User Id for ' + p.name + ' (leave empty to delete info)', o.uid || ''); if (u === null) return;
+          u = u.trim(); if (!u) { S.db.collection('soloInfo').doc(p.id).delete().then(function () { delete soSt.info[p.id]; toast('Info deleted'); renderView(); }).catch(function () { toast('Not saved. Log in as an admin.'); }); return; }
+          var dv = window.prompt('Device for ' + p.name, o.dev || ''); if (dv === null) return; dv = dv.trim(); if (!dv) { toast('Device is empty'); return; }
+          S.db.collection('soloInfo').doc(p.id).set({ uid: u, dev: dv, ts: o.ts || Date.now() }).then(function () { soSt.info[p.id] = { uid: u, dev: dv, ts: o.ts || Date.now() }; toast('Info saved'); renderView(); }).catch(function (e) { console.error(e); toast('Not saved. Log in as an admin.'); });
+        } }, 'Info'), d.started ? null : h('button', { type: 'button', class: 'lg-x', 'aria-label': 'Remove ' + p.name, onclick: function () { soSave({ players: d.players.filter(function (q) { return q.id !== p.id; }) }, 'Removed'); } }, icoEl('x', 16))));
     });
     box.append(h('div', { class: 'lg-card' }, h('h4', null, 'Players (' + d.players.length + ')'), pl));
     var cs = h('div', { class: 'lg-card' });
@@ -6673,9 +6723,9 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     return box;
   }
   function soRoot() {
-    var d = soData(), root = h('div', { class: 'lg-main' }); soListen(); soListenReps();
+    var d = soData(), root = h('div', { class: 'lg-main' }); soListen(); soListenReps(); soListenInfo();
     var st = d.champion ? 'Finished' : d.started ? 'Round ' + d.rounds.length : d.regOpen ? 'Open' : 'Closed';
-    root.append(h('section', { class: 'lg-hero' }, h('div', { class: 'lg-k' }, 'SRT · INTRA BID'), h('h2', null, SO_NAME),
+    root.append(h('section', { class: 'lg-hero' }, h('div', { class: 'lg-k' }, 'SRT · INTRA SOLO'), h('h2', null, SO_NAME),
       h('p', null, d.started ? 'Group rounds · top players advance' : 'Unlimited registration · admin closes it when enough players join'),
       h('div', { class: 'lg-st' }, h('b', null, String(d.players.length), h('small', null, 'Players')), h('b', null, String(d.rounds.length), h('small', null, 'Rounds')), h('b', null, st, h('small', null, 'Status')))));
     if (lgSt.err) { root.append(h('div', { class: 'notice' }, 'Data did not load. Check the Firestore rules.')); return root; }

@@ -1766,6 +1766,15 @@ h2,.home-section-head h2{letter-spacing:.02em}
 .pi-chip .cp{flex:none;font-size:11px;opacity:.75}
 button.pi-chip{cursor:pointer}button.pi-chip:active{transform:scale(.98)}
 .pi-none{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:99px;border:1px dashed rgba(255,255,255,.2);font-size:12px;color:var(--muted)}
+.pi-res{display:flex;flex-direction:column;gap:8px}.pi-hit{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(255,200,87,.26);background:rgba(255,200,87,.07);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}.pi-hit:active{transform:scale(.985)}.pi-hit em{flex:1;font-style:normal;min-width:0;word-break:break-word}.pi-hit small{flex:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7CF3A8}.pi-hit small.no{color:var(--muted)}
+.pi-hint{margin:0;padding:10px 2px;font-size:13px;color:var(--muted)}
+.pi-chosen{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,210,122,.5);background:linear-gradient(135deg,rgba(255,200,87,.16),rgba(255,200,87,.05))}.pi-chosen b{flex:1;min-width:0;font-size:17px;word-break:break-word}.pi-chosen button{flex:none;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,200,87,.4);background:transparent;color:#FFD27A;font:700 11px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.dr-box{display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:14px;border:1px solid rgba(255,200,87,.28);background:rgba(255,200,87,.04)}
+.dr-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dr-sum b{flex:1;min-width:120px;color:#FFD27A;font-size:15px}.dr-sum .btn{padding:8px 12px;font-size:13px;flex:none}
+.dr-ov{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dr-gc{padding:10px;border-radius:12px;border:1px solid rgba(255,200,87,.25);background:#16110C;min-width:0}.dr-gc b{display:flex;justify-content:space-between;gap:6px;font-size:13px;letter-spacing:.06em;color:#FFD27A}.dr-gc.ok b span{color:#7CF3A8}.dr-gc.bad b span{color:#FF9D6B}.dr-gc p{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);word-break:break-word}
+.dr-list{display:flex;flex-direction:column;gap:8px}.dr-row{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#16110C;border:1px solid rgba(255,200,87,.1)}.dr-row.on{border-color:rgba(124,243,168,.35)}.dr-row em{font-style:normal;font-weight:600;font-size:15px}
+.dr-gs{display:flex;flex-wrap:wrap;gap:6px}.dr-gb{min-width:36px;height:36px;padding:0 8px;border-radius:9px;border:1px solid rgba(255,200,87,.3);background:rgba(255,200,87,.07);color:#E9C97E;font:700 14px/1 var(--f-num,'Barlow Condensed',sans-serif);cursor:pointer}.dr-gb.on{background:linear-gradient(140deg,#FFE3A1,#E0A332);color:#1b1206;border-color:#FFD27A}
+.dr-tg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.dr-tg input{width:auto}
 .pi-act{display:flex;flex-direction:column;gap:6px}.pi-ab{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,200,87,.3);background:rgba(255,200,87,.1);color:#FFD27A;font-size:15px;display:grid;place-items:center;cursor:pointer}
 .lg-info-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.lg-card input.bad{border-color:#ff6b6b}
 .lg-x{border:0;background:transparent;color:#ff7a6b;padding:6px;border-radius:8px}
@@ -6513,7 +6522,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   /* ---------- SRT Intra Solo Tournament ---------- */
   var SO_NAME = 'SRT- Intra Solo Tournament';
   var SO_RULES = "match /soloRegs/{id} {\n  allow create: if request.resource.data.name is string\n    && request.resource.data.name.size() < 40;\n  allow read, update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
-  var soSt = { infoSel: '', infoUid: '', infoDev: '', info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
+  var soSt = { infoQ: '', infoSel: '', infoUid: '', infoDev: '', info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
   var SO_INFO_RULES = "function soInfoOpen() {\n  return !exists(/databases/$(database)/documents/leagues/solo)\n    || get(/databases/$(database)/documents/leagues/solo).data.get('infoOpen', true) == true;\n}\n\nmatch /soloInfo/{id} {\n  allow read: if true;\n  allow create, update: if request.resource.data.keys().hasOnly(['uid', 'dev', 'ts'])\n    && request.resource.data.uid is string\n    && request.resource.data.uid.size() > 0 && request.resource.data.uid.size() <= 40\n    && request.resource.data.dev is string\n    && request.resource.data.dev.size() > 0 && request.resource.data.dev.size() <= 40\n    && (isAdmin() || soInfoOpen());\n  allow delete: if isAdmin();\n}";
   function soListenInfo() {
     if (!S.db || soSt.infoOn) return; soSt.infoOn = true;
@@ -6550,21 +6559,43 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     if (!open && admin) card.append(h('div', { class: 'pi-ban adm' }, h('b', null, '🛡️'), h('span', null, 'Locked for players. As admin you can still edit anyone\'s info.')));
     card.append(h('hr', { class: 'pi-sep' }));
     if (!d.players.some(function (p) { return p.id === soSt.infoSel; })) { soSt.infoSel = ''; soSt.infoUid = ''; soSt.infoDev = ''; }
-    var list = d.players.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'en'); });
-    var sel = h('select', null, h('option', { value: '' }, 'Choose your name'));
-    list.forEach(function (p) { sel.append(h('option', { value: p.id, selected: p.id === soSt.infoSel }, (soSt.info[p.id] ? '✓  ' : '') + p.name)); });
+    var byName = d.players.slice().sort(function (x, y) { return String(x.name).localeCompare(String(y.name), 'en'); });
+    var q = h('input', { type: 'search', placeholder: 'Search your name', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', value: soSt.infoQ || '' });
+    var res = h('div', { class: 'pi-res' }), qBox = h('label', { class: 'pi-f' }, h('span', null, 'Find your name'), h('div', { class: 'pi-iw' }, h('i', null, '🔎'), q));
+    var chosen = h('div', { class: 'pi-chosen' }), fields = h('div', { class: 'pi-form' });
     var uid = h('input', { type: 'text', maxlength: '40', placeholder: 'Your eFootball User ID', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', value: soSt.infoUid });
     var dev = h('input', { type: 'text', maxlength: '40', placeholder: 'e.g. iPhone 13 / Samsung A54 / PS5', autocomplete: 'off', value: soSt.infoDev });
-    var btn = h('button', { type: 'button', class: 'btn' }, soSt.info[soSt.infoSel] ? 'Update info' : 'Submit info');
-    sel.onchange = function () {
-      var o = soSt.info[sel.value] || {}; soSt.infoSel = sel.value; soSt.infoUid = o.uid || ''; soSt.infoDev = o.dev || '';
-      uid.value = soSt.infoUid; dev.value = soSt.infoDev; btn.textContent = soSt.info[sel.value] ? 'Update info' : 'Submit info';
-    };
+    var btn = h('button', { type: 'button', class: 'btn' }, 'Submit info');
+    fields.append(h('label', { class: 'pi-f' }, h('span', null, 'User Id'), h('div', { class: 'pi-iw' }, h('i', null, '🎮'), uid)),
+      h('label', { class: 'pi-f' }, h('span', null, 'Device'), h('div', { class: 'pi-iw' }, h('i', null, '📱'), dev)), btn);
+    function pname(id) { var f = d.players.filter(function (x) { return x.id === id; })[0]; return f ? f.name : ''; }
+    function drawRes() {
+      res.replaceChildren(); var t = String(q.value || '').trim().toLowerCase();
+      if (!t) { res.append(h('p', { class: 'pi-hint' }, 'Type your name to find it in the ' + total + ' players.')); return; }
+      var hits = byName.filter(function (x) { return String(x.name).toLowerCase().indexOf(t) >= 0; });
+      if (!hits.length) { res.append(h('p', { class: 'pi-hint' }, 'No player found. Check the spelling. If you registered just now, wait for the admin to confirm you.')); return; }
+      hits.slice(0, 8).forEach(function (x) {
+        res.append(h('button', { type: 'button', class: 'pi-hit', onclick: function () {
+          var o = soSt.info[x.id] || {}; soSt.infoSel = x.id; soSt.infoUid = o.uid || ''; soSt.infoDev = o.dev || ''; soSt.infoQ = ''; q.value = '';
+          uid.value = soSt.infoUid; dev.value = soSt.infoDev; draw(); try { uid.focus(); } catch (e) {}
+        } }, h('em', null, x.name), soSt.info[x.id] ? h('small', null, '✓ Info given') : h('small', { class: 'no' }, 'Add info')));
+      });
+      if (hits.length > 8) res.append(h('p', { class: 'pi-hint' }, '+' + (hits.length - 8) + ' more. Type more letters to narrow it down.'));
+    }
+    function draw() {
+      var on = !!soSt.infoSel;
+      qBox.style.display = on ? 'none' : ''; res.style.display = on ? 'none' : ''; chosen.style.display = on ? '' : 'none'; fields.style.display = on ? '' : 'none';
+      if (on) {
+        chosen.replaceChildren(h('span', null, '👤'), h('b', null, pname(soSt.infoSel)), h('button', { type: 'button', onclick: function () { soSt.infoSel = ''; soSt.infoUid = ''; soSt.infoDev = ''; draw(); } }, 'Change'));
+        btn.textContent = soSt.info[soSt.infoSel] ? 'Update info' : 'Submit info';
+      } else drawRes();
+    }
+    q.oninput = function () { soSt.infoQ = q.value; drawRes(); };
     uid.oninput = function () { soSt.infoUid = uid.value; }; dev.oninput = function () { soSt.infoDev = dev.value; };
-    [sel, uid, dev].forEach(function (el) { el.onfocus = function () { soSt.typing = true; }; el.onblur = function () { soSt.typing = false; }; });
+    [q, uid, dev].forEach(function (el) { el.onfocus = function () { soSt.typing = true; }; el.onblur = function () { soSt.typing = false; }; });
     btn.onclick = function () {
-      var pid = sel.value, u = String(uid.value || '').trim(), dv = String(dev.value || '').trim();
-      if (!pid) { toast('Choose your name'); return; }
+      var pid = soSt.infoSel, u = String(uid.value || '').trim(), dv = String(dev.value || '').trim();
+      if (!pid) { toast('Search and choose your name'); return; }
       if (!u) { toast('Enter your User Id'); return; }
       if (!dv) { toast('Enter your device'); return; }
       if (!admin && soData().infoOpen === false) { toast('This section is locked by the admin'); return; }
@@ -6572,15 +6603,13 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
       var old = soSt.info[pid] || {};
       S.db.collection('soloInfo').doc(pid).set({ uid: u, dev: dv, ts: old.ts || Date.now() }).then(function () {
         soSt.infoBusy = false; soSt.typing = false; soSt.info[pid] = { uid: u, dev: dv, ts: old.ts || Date.now() };
-        soSt.infoSel = ''; soSt.infoUid = ''; soSt.infoDev = ''; toast('Info saved ✅'); renderView();
+        soSt.infoSel = ''; soSt.infoUid = ''; soSt.infoDev = ''; soSt.infoQ = ''; toast('Info saved ✅'); renderView();
       }).catch(function (e) { soSt.infoBusy = false; console.error(e); toast('Could not save. The admin may have locked this section.'); });
     };
     card.append(h('div', { class: 'pi-form' },
-      h('p', { class: 'pi-note' }, 'Choose your name and give your info. It is shown to all players so opponents can find you. You can change it later while this section is open.'),
-      h('label', { class: 'pi-f' }, h('span', null, 'Your name'), h('div', { class: 'pi-iw' }, h('i', null, '👤'), sel)),
-      h('label', { class: 'pi-f' }, h('span', null, 'User Id'), h('div', { class: 'pi-iw' }, h('i', null, '🎮'), uid)),
-      h('label', { class: 'pi-f' }, h('span', null, 'Device'), h('div', { class: 'pi-iw' }, h('i', null, '📱'), dev)),
-      btn));
+      h('p', { class: 'pi-note' }, 'Search your name, then give your info. It is shown to all players so opponents can find you. You can change it later while this section is open.'),
+      qBox, res, chosen, fields));
+    draw();
     if (admin) card.append(h('hr', { class: 'pi-sep' }), h('button', { type: 'button', class: 'btn ghost', onclick: function () { soSave({ infoOpen: !open }, open ? 'Player info locked 🔒' : 'Player info unlocked'); } }, open ? '🔒 Lock this section' : '🔓 Unlock this section'));
     return card;
   }
@@ -6612,7 +6641,108 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     var n = nt > 0 ? nt : rows.filter(function (x) { return x.pos < r.qual; }).length;
     return rows.slice(0, n).map(function (x) { return x.id; });
   }
-  function soBuild(ids, gs, q, no, nt) {
+  function soPlan(n, gs, mode, str) {
+    str = String(str || '').trim();
+    if (str) {
+      var a = str.split(/[^0-9]+/).filter(Boolean).map(Number);
+      if (!a.length || a.some(function (x) { return x < 2; })) return { err: 'Each group needs 2 or more players' };
+      var sum = a.reduce(function (x, y) { return x + y; }, 0);
+      if (sum !== n) return { err: 'Custom sizes add up to ' + sum + ', but ' + n + ' players start' };
+      return { sizes: a };
+    }
+    if (!(n >= 2) || !(gs >= 2)) return { err: 'Check the numbers' };
+    var sizes = [], i;
+    if (n < gs) return { sizes: [n] };
+    if (mode === 'even') { var k = Math.ceil(n / gs); for (i = 0; i < k; i++) sizes.push(Math.floor(n / k) + (i < n % k ? 1 : 0)); return { sizes: sizes }; }
+    var g = Math.floor(n / gs), rem = n - g * gs; for (i = 0; i < g; i++) sizes.push(gs);
+    for (i = 0; i < rem; i++) sizes[g - 1 - (i % g)]++;
+    return { sizes: sizes };
+  }
+  function soPlanText(sizes) {
+    var c = {}; sizes.forEach(function (x) { c[x] = (c[x] || 0) + 1; });
+    return Object.keys(c).map(Number).sort(function (x, y) { return y - x; }).map(function (k) { return c[k] + ' group' + (c[k] > 1 ? 's' : '') + ' of ' + k; }).join(' + ');
+  }
+  function soLetter(i) { return String.fromCharCode(65 + (i % 26)) + (i > 25 ? String(i) : ''); }
+  function soManualUI(getPool, getPlan, key) {
+    if (!soSt.man || soSt.man.key !== key) soSt.man = { key: key, a: {}, q: '', only: false };
+    var M = soSt.man, box = h('div', { class: 'dr-box' }), ov = h('div'), listBox = h('div', { class: 'dr-list' });
+    var qin = h('input', { type: 'search', placeholder: 'Search player', value: M.q || '', autocomplete: 'off' });
+    var onl = h('input', { type: 'checkbox' }); onl.checked = !!M.only;
+    var ctl = h('div', { class: 'lg-mg' }, qin, h('label', { class: 'dr-tg' }, onl, 'Show only players without a group'));
+    var ui = {};
+    function info() {
+      var pool = getPool(), pl = getPlan(), k = pl.sizes ? pl.sizes.length : 0, ids = {}, i;
+      pool.forEach(function (x) { ids[x.id] = 1; });
+      Object.keys(M.a).forEach(function (id) { if (!ids[id] || M.a[id] >= k) delete M.a[id]; });
+      var cnt = [], names = []; for (i = 0; i < k; i++) { cnt.push(0); names.push([]); }
+      pool.forEach(function (x) { var g = M.a[x.id]; if (g != null) { cnt[g]++; names[g].push(x.name); } });
+      return { pool: pool, pl: pl, k: k, cnt: cnt, names: names, done: pool.filter(function (x) { return M.a[x.id] != null; }).length };
+    }
+    function draw() {
+      var I = info(); ov.replaceChildren(); listBox.replaceChildren();
+      if (!I.k) { ov.append(h('p', { class: 'lg-key' }, 'Fix the numbers above to see the groups.')); ctl.style.display = 'none'; return; }
+      ctl.style.display = '';
+      var left = I.pool.length - I.done;
+      ov.append(h('div', { class: 'dr-sum' }, h('b', null, 'Assigned ' + I.done + ' / ' + I.pool.length),
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () {
+          var rest = I.pool.filter(function (x) { return M.a[x.id] == null; }).sort(function () { return Math.random() - 0.5; }), cn = I.cnt.slice();
+          rest.forEach(function (x) { var bi = 0, bv = -1e9; cn.forEach(function (c, g) { var free = I.pl.sizes[g] - c; if (free > bv) { bv = free; bi = g; } }); M.a[x.id] = bi; cn[bi]++; });
+          draw();
+        } }, 'Fill rest randomly'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () { if (I.done && !window.confirm('Clear all group choices?')) return; M.a = {}; draw(); } }, 'Clear')));
+      var grid = h('div', { class: 'dr-ov' });
+      for (var g = 0; g < I.k; g++) grid.append(h('div', { class: 'dr-gc ' + (I.cnt[g] === I.pl.sizes[g] ? 'ok' : 'bad') }, h('b', null, 'Group ' + soLetter(g), h('span', null, I.cnt[g] + '/' + I.pl.sizes[g])), h('p', null, I.names[g].length ? I.names[g].join(', ') : '—')));
+      ov.append(grid);
+      var t = String(M.q || '').trim().toLowerCase();
+      var rows = I.pool.slice().sort(function (x, y) { return String(x.name).localeCompare(String(y.name), 'en'); }).filter(function (x) {
+        return (!t || String(x.name).toLowerCase().indexOf(t) >= 0) && (!M.only || M.a[x.id] == null);
+      });
+      if (!rows.length) listBox.append(h('p', { class: 'lg-key' }, left ? 'No player found.' : 'Everyone has a group. ✅'));
+      rows.forEach(function (x) {
+        var gs = h('div', { class: 'dr-gs' });
+        for (var j = 0; j < I.k; j++) (function (j) {
+          gs.append(h('button', { type: 'button', class: 'dr-gb' + (M.a[x.id] === j ? ' on' : ''), 'aria-label': 'Group ' + soLetter(j), onclick: function () { if (M.a[x.id] === j) delete M.a[x.id]; else M.a[x.id] = j; draw(); } }, soLetter(j)));
+        })(j);
+        listBox.append(h('div', { class: 'dr-row' + (M.a[x.id] != null ? ' on' : '') }, h('em', null, x.name), gs));
+      });
+    }
+    qin.oninput = function () { M.q = qin.value; draw(); }; onl.onchange = function () { M.only = onl.checked; draw(); };
+    box.append(h('p', { class: 'lg-key' }, 'Tap a letter to put a player in that group. Tap the same letter again to remove. Counts show players / planned size.'), ov, ctl, listBox);
+    ui.el = box; ui.draw = draw;
+    ui.groups = function () {
+      var I = info(); if (!I.k) return { err: 'Fix the group numbers first' };
+      if (I.done < I.pool.length) return { err: (I.pool.length - I.done) + ' players have no group yet' };
+      var gr = [], i; for (i = 0; i < I.k; i++) gr.push([]);
+      I.pool.forEach(function (x) { gr[M.a[x.id]].push(x.id); });
+      for (i = 0; i < I.k; i++) if (gr[i].length < 2) return { err: 'Group ' + soLetter(i) + ' needs at least 2 players' };
+      return { groups: gr };
+    };
+    draw(); return ui;
+  }
+  function soGrpUI(getN, getGs, getPool, key) {
+    var how = h('select', null, h('option', { value: 'random' }, 'Random draw'), h('option', { value: 'manual' }, 'Manual (admin chooses each player\'s group)'));
+    how.value = soSt.drMode === 'manual' ? 'manual' : 'random';
+    var mode = h('select', null, h('option', { value: 'add' }, 'Extra players join the last groups (e.g. one group of 6)'), h('option', { value: 'even' }, 'Spread evenly (smaller groups)'));
+    var cus = h('input', { type: 'text', placeholder: 'e.g. 5,5,5,5,5,5,5,6 (optional)', autocomplete: 'off' }), pv = h('p', { class: 'lg-key' });
+    var ui = { how: how, mode: mode, cus: cus }, man = null;
+    ui.plan = function () { return soPlan(getN(), getGs(), mode.value, cus.value); };
+    man = soManualUI(getPool, function () { return ui.plan(); }, key);
+    ui.els = [h('label', null, 'How to make the groups', how), h('label', null, 'Extra players', mode), h('label', null, 'Custom group sizes (optional)', cus), pv, man.el];
+    ui.manualGroups = function () { return man.groups(); };
+    ui.upd = function () {
+      var r = ui.plan(); pv.textContent = r.err ? '⚠️ ' + r.err : '✅ ' + r.sizes.length + ' groups: ' + soPlanText(r.sizes);
+      man.el.style.display = how.value === 'manual' ? '' : 'none'; man.draw();
+    };
+    how.onchange = function () { soSt.drMode = how.value; ui.upd(); }; mode.onchange = ui.upd; cus.oninput = ui.upd; ui.upd();
+    return ui;
+  }
+  function soBuild(ids, gs, q, no, nt, sizes, manual) {
+    if (sizes && sizes.length) {
+      var b = ids.slice().sort(function () { return Math.random() - 0.5; }), gr = [], fx2 = [], pos = 0;
+      sizes.forEach(function (sz, i) { gr.push({ id: 'g' + i, name: 'Group ' + String.fromCharCode(65 + (i % 26)) + (i > 25 ? String(i) : ''), ids: manual ? manual[i].slice() : b.slice(pos, pos + sz) }); pos += sz; });
+      gr.forEach(function (g) { lgGen(g.ids, false).forEach(function (f) { f.id = g.id + f.id; f.g = g.id; fx2.push(f); }); });
+      return { no: no, groupSize: gs, qual: q, nextTotal: nt || null, groups: gr, fixtures: fx2, adv: null };
+    }
     var a = ids.slice().sort(function () { return Math.random() - 0.5; }), n = Math.max(1, Math.ceil(a.length / gs)), groups = [], fx = [];
     for (var i = 0; i < n; i++) groups.push({ id: 'g' + i, name: 'Group ' + String.fromCharCode(65 + (i % 26)) + (i > 25 ? String(i) : ''), ids: [] });
     a.forEach(function (id, i) { groups[i % n].ids.push(id); });
@@ -6764,12 +6894,17 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     var cs = h('div', { class: 'lg-card' });
     if (!d.started) {
       var n1 = soNum('How many players start the tournament (confirmed: ' + d.players.length + ')', d.players.length), g1 = soNum('Players per group', d.groupSize), q1 = soNum('Qualify from each group', d.qual), t1 = soNum('Next round: total players advancing (optional)', d.nextTotal, 'e.g. 16');
-      cs.append(h('h4', null, 'Start tournament'), n1[0], g1[0], q1[0], t1[0], h('button', { type: 'button', class: 'btn', onclick: function () {
+      var gu1 = soGrpUI(function () { return parseInt(n1[1].value, 10); }, function () { return parseInt(g1[1].value, 10); }, function () { var n = parseInt(n1[1].value, 10); return d.players.slice(0, n >= 0 ? n : 0); }, 'r1');
+      n1[1].oninput = gu1.upd; g1[1].oninput = gu1.upd;
+      cs.append(h('h4', null, 'Start tournament'), n1[0], g1[0]); gu1.els.forEach(function (e) { cs.append(e); });
+      cs.append(q1[0], t1[0], h('button', { type: 'button', class: 'btn', onclick: function () {
         var n = parseInt(n1[1].value, 10), gs = parseInt(g1[1].value, 10), q = parseInt(q1[1].value, 10), nt = parseInt(t1[1].value, 10) || null;
         if (!(n >= 2) || n > d.players.length) { toast('Start players must be 2 to ' + d.players.length); return; }
-        if (!(gs >= 2) || !(q >= 1) || q > gs) { toast('Check group size and qualifiers'); return; }
-        if (!window.confirm('Start with ' + n + ' players? Registration will close.')) return;
-        soSave({ started: true, regOpen: false, groupSize: gs, qual: q, nextTotal: nt, champion: null, rounds: [soBuild(d.players.slice(0, n).map(function (p) { return p.id; }), gs, q, 1, nt)] }, 'Tournament started');
+        var pl = gu1.plan(); if (pl.err) { toast(pl.err); return; }
+        var man1 = null; if (gu1.how.value === 'manual') { var mg1 = gu1.manualGroups(); if (mg1.err) { toast(mg1.err); return; } man1 = mg1.groups; pl = { sizes: man1.map(function (x) { return x.length; }) }; }
+        if (!(q >= 1) || q > Math.min.apply(null, pl.sizes)) { toast('Qualifiers must be 1 to ' + Math.min.apply(null, pl.sizes) + ' (smallest group)'); return; }
+        if (!window.confirm('Start with ' + n + ' players in ' + pl.sizes.length + ' groups (' + soPlanText(pl.sizes) + ')? Registration will close.')) return;
+        soSave({ started: true, regOpen: false, groupSize: gs, qual: q, nextTotal: nt, champion: null, rounds: [soBuild(d.players.slice(0, n).map(function (p) { return p.id; }), gs, q, 1, nt, pl.sizes, man1)] }, 'Tournament started');
       } }, 'Start tournament'));
     } else if (!d.champion && last && !last.adv) {
       cs.append(h('h4', null, 'Round ' + last.no), h('button', { type: 'button', class: 'btn', onclick: function () {
@@ -6780,10 +6915,15 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
       } }, 'Finish round and advance players'));
     } else if (!d.champion && last && last.adv) {
       var g2 = soNum('Players per group (' + last.adv.length + ' players left)', last.groupSize), q2 = soNum('Qualify from each group', last.qual), t2 = soNum('Next round: total players advancing (optional)', null, 'e.g. 4');
-      cs.append(h('h4', null, 'Start round ' + (last.no + 1)), g2[0], q2[0], t2[0], h('button', { type: 'button', class: 'btn', onclick: function () {
+      var gu2 = soGrpUI(function () { return last.adv.length; }, function () { return parseInt(g2[1].value, 10); }, function () { return last.adv.map(function (id) { return d.players.filter(function (p) { return p.id === id; })[0] || { id: id, name: '?' }; }); }, 'r' + (last.no + 1));
+      g2[1].oninput = gu2.upd;
+      cs.append(h('h4', null, 'Start round ' + (last.no + 1)), g2[0]); gu2.els.forEach(function (e) { cs.append(e); });
+      cs.append(q2[0], t2[0], h('button', { type: 'button', class: 'btn', onclick: function () {
         var gs = parseInt(g2[1].value, 10), q = parseInt(q2[1].value, 10), nt = parseInt(t2[1].value, 10) || null;
-        if (!(gs >= 2) || !(q >= 1) || q > gs) { toast('Check group size and qualifiers'); return; }
-        soSave({ rounds: d.rounds.concat([soBuild(last.adv, gs, q, last.no + 1, nt)]) }, 'Round ' + (last.no + 1) + ' started');
+        var pl = gu2.plan(); if (pl.err) { toast(pl.err); return; }
+        var man2 = null; if (gu2.how.value === 'manual') { var mg2 = gu2.manualGroups(); if (mg2.err) { toast(mg2.err); return; } man2 = mg2.groups; pl = { sizes: man2.map(function (x) { return x.length; }) }; }
+        if (!(q >= 1) || q > Math.min.apply(null, pl.sizes)) { toast('Qualifiers must be 1 to ' + Math.min.apply(null, pl.sizes) + ' (smallest group)'); return; }
+        soSave({ rounds: d.rounds.concat([soBuild(last.adv, gs, q, last.no + 1, nt, pl.sizes, man2)]) }, 'Round ' + (last.no + 1) + ' started');
       } }, 'Start round ' + (last.no + 1)));
     }
     if (d.started) cs.append(h('button', { type: 'button', class: 'btn ghost', onclick: function () { if (!window.confirm('Delete all groups and results? Players are kept.')) return; soSave({ started: false, rounds: [], champion: null, regOpen: true }, 'Tournament reset'); } }, 'Reset tournament'));

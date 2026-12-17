@@ -1734,6 +1734,39 @@ h2,.home-section-head h2{letter-spacing:.02em}
 .lg-prev{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid #FFC857}
 .lg-plist{display:flex;flex-direction:column;gap:6px}.lg-pr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;background:#16110C}.lg-pr em{flex:1;font-style:normal;font-weight:600}
 .lg-pi{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.lg-pi em{flex:none}.lg-pi small{display:block;font-size:12px;line-height:1.35;color:var(--muted);word-break:break-all}.lg-pi small b{color:#FFD27A;font-weight:600}.lg-pi small.no{opacity:.65;font-style:italic}
+/* ---- Player Info (premium) ---- */
+.pi-card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:16px;padding:18px 16px 18px;border-radius:20px;border:1px solid rgba(255,200,87,.38);background:radial-gradient(120% 80% at 0% 0%,rgba(255,200,87,.13),transparent 55%),linear-gradient(165deg,#1b1510,#0c0907 70%);box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 20px 44px rgba(0,0,0,.5),0 0 34px rgba(255,200,87,.1)}
+.pi-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#FFD27A,transparent)}
+.pi-head{display:flex;align-items:center;gap:12px}
+.pi-ico{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,#FFE3A1,#E0A332 55%,#B97A14);box-shadow:0 8px 20px rgba(224,163,50,.35),0 0 0 1px rgba(255,255,255,.25) inset}
+.pi-ttl{flex:1;min-width:0}.pi-ttl h4{margin:0;font:700 19px/1.1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#FFD27A}.pi-ttl p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.pi-pill{flex:none;padding:6px 11px;border-radius:99px;font:700 11px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.14em;border:1px solid}
+.pi-pill.open{color:#7CF3A8;border-color:rgba(124,243,168,.45);background:rgba(124,243,168,.1)}.pi-pill.lock{color:#FF8D8D;border-color:rgba(255,141,141,.45);background:rgba(255,141,141,.1)}
+.pi-prog-w{display:flex;flex-direction:column;gap:7px}.pi-prog-t{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pi-prog-t b{color:#FFD27A;font-size:13px}
+.pi-prog{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.pi-prog i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#B97A14,#FFD27A);box-shadow:0 0 12px rgba(255,210,122,.6);transition:width .5s ease}
+.pi-sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,200,87,.3),transparent);border:0;margin:0}
+.pi-form{display:flex;flex-direction:column;gap:14px}
+.pi-f{display:flex;flex-direction:column;gap:7px}.pi-f>span{font:700 12px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#E9C97E}
+.pi-iw{position:relative}.pi-iw i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:17px;pointer-events:none}
+.pi-card input,.pi-card select{width:100%;box-sizing:border-box;padding:14px 14px 14px 44px;border-radius:13px;border:1px solid rgba(255,200,87,.28);background:rgba(8,6,4,.7);color:var(--ink);font-size:16px;font-weight:500;box-shadow:0 2px 0 rgba(0,0,0,.4) inset;transition:border-color .2s,box-shadow .2s}
+.pi-card input:focus,.pi-card select:focus{outline:0;border-color:#FFD27A;box-shadow:0 0 0 3px rgba(255,210,122,.2)}
+.pi-card .btn{width:100%}
+.pi-sub{display:flex;gap:8px}.pi-sub .btn{flex:1}
+.pi-note{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.pi-ban{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;border:1px solid rgba(255,141,141,.35);background:rgba(255,141,141,.07);color:#FFC9C9;font-size:13.5px;line-height:1.5}.pi-ban b{font-size:22px}
+.pi-ban.adm{border-color:rgba(255,200,87,.35);background:rgba(255,200,87,.07);color:#F5DDA4}
+.pi-list{display:flex;flex-direction:column;gap:10px}
+.pi-row{align-items:flex-start!important;gap:12px!important;padding:12px!important;border-radius:15px!important;border:1px solid rgba(255,200,87,.14);background:linear-gradient(160deg,#1a140e,#120d09)!important}
+.lg-pi{display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}.lg-pi em{flex:none;font-size:16px}
+.pi-chips{display:flex;flex-direction:column;gap:6px}
+.pi-chip{display:flex;align-items:center;gap:10px;padding:8px 11px;border-radius:11px;border:1px solid rgba(255,200,87,.32);background:rgba(255,200,87,.1);color:var(--ink);text-align:left;font:inherit;min-width:0}
+.pi-chip.dv{border-color:rgba(120,200,255,.38);background:rgba(120,200,255,.1)}
+.pi-chip .k{flex:none;display:flex;align-items:center;gap:5px;min-width:78px;font:700 11px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#FFD27A}.pi-chip.dv .k{color:#8FD6FF}
+.pi-chip .v{flex:1;min-width:0;font-size:15px;font-weight:600;letter-spacing:.02em;word-break:break-all;color:#fff}
+.pi-chip .cp{flex:none;font-size:11px;opacity:.75}
+button.pi-chip{cursor:pointer}button.pi-chip:active{transform:scale(.98)}
+.pi-none{display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:99px;border:1px dashed rgba(255,255,255,.2);font-size:12px;color:var(--muted)}
+.pi-act{display:flex;flex-direction:column;gap:6px}.pi-ab{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,200,87,.3);background:rgba(255,200,87,.1);color:#FFD27A;font-size:15px;display:grid;place-items:center;cursor:pointer}
 .lg-info-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.lg-card input.bad{border-color:#ff6b6b}
 .lg-x{border:0;background:transparent;color:#ff7a6b;padding:6px;border-radius:8px}
 .lg-rules{white-space:pre-wrap;font-size:12px;padding:12px;border-radius:10px;background:#14110B;border:1px solid rgba(255,200,87,.2);color:#E9D7B0}
@@ -6480,8 +6513,8 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   /* ---------- SRT Intra Solo Tournament ---------- */
   var SO_NAME = 'SRT- Intra Solo Tournament';
   var SO_RULES = "match /soloRegs/{id} {\n  allow create: if request.resource.data.name is string\n    && request.resource.data.name.size() < 40;\n  allow read, update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
-  var soSt = { info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
-  var SO_INFO_RULES = "match /soloInfo/{id} {\n  allow read: if true;\n  allow create: if request.resource.data.uid is string\n    && request.resource.data.uid.size() > 0 && request.resource.data.uid.size() < 41\n    && request.resource.data.dev is string\n    && request.resource.data.dev.size() > 0 && request.resource.data.dev.size() < 41;\n  allow update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
+  var soSt = { infoSel: '', infoUid: '', infoDev: '', info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
+  var SO_INFO_RULES = "function soInfoOpen() {\n  return !exists(/databases/$(database)/documents/leagues/solo)\n    || get(/databases/$(database)/documents/leagues/solo).data.get('infoOpen', true) == true;\n}\n\nmatch /soloInfo/{id} {\n  allow read: if true;\n  allow create, update: if request.resource.data.keys().hasOnly(['uid', 'dev', 'ts'])\n    && request.resource.data.uid is string\n    && request.resource.data.uid.size() > 0 && request.resource.data.uid.size() <= 40\n    && request.resource.data.dev is string\n    && request.resource.data.dev.size() > 0 && request.resource.data.dev.size() <= 40\n    && (isAdmin() || soInfoOpen());\n  allow delete: if isAdmin();\n}";
   function soListenInfo() {
     if (!S.db || soSt.infoOn) return; soSt.infoOn = true;
     S.db.collection('soloInfo').onSnapshot(function (q) {
@@ -6492,37 +6525,66 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   }
   function soInfoLine(p) {
     var i = soSt.info[p.id];
-    if (!i) return h('small', { class: 'no' }, 'Info not given yet');
-    return h('small', null, h('b', null, 'User ID: '), i.uid, ' · ', h('b', null, 'Device: '), i.dev);
+    if (!i) return h('span', { class: 'pi-none' }, 'Info not given yet');
+    return h('div', { class: 'pi-chips' },
+      h('button', { type: 'button', class: 'pi-chip', 'aria-label': 'Copy User ID', onclick: function () {
+        try { navigator.clipboard.writeText(i.uid).then(function () { toast('User ID copied'); }, function () { toast(i.uid); }); } catch (e) { toast(i.uid); }
+      } }, h('span', { class: 'k' }, '🎮 User ID'), h('span', { class: 'v' }, i.uid), h('span', { class: 'cp' }, 'COPY')),
+      h('div', { class: 'pi-chip dv' }, h('span', { class: 'k' }, '📱 Device'), h('span', { class: 'v' }, i.dev)));
+  }
+  function soInfoEdit(id) {
+    var o = soSt.info[id] || {}; soSt.infoSel = id; soSt.infoUid = o.uid || ''; soSt.infoDev = o.dev || ''; renderView();
+    setTimeout(function () { var c = document.querySelector('.pi-card'); if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
   }
   function soInfoCard(d) {
-    var left = d.players.filter(function (p) { return !soSt.info[p.id]; }).sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'en'); });
-    var card = h('div', { class: 'lg-card' }, h('h4', null, 'Player Info'));
-    if (soSt.infoErr) { card.append(h('div', { class: 'notice' }, 'Player info is not on yet. It will start once the admin updates Firestore rules.')); if (S.canWrite) card.append(h('pre', { class: 'lg-rules' }, SO_INFO_RULES)); return card; }
-    if (!d.players.length) { card.append(h('p', { class: 'lg-info-note' }, 'Players can add their info here after the admin confirms their registration.')); return card; }
-    if (!left.length) { card.append(h('div', { class: 'ns-empty' }, 'All confirmed players have given their info. ✅')); card.append(h('p', { class: 'lg-info-note' }, 'Wrong info? Please contact the admin to correct it.')); return card; }
+    var open = d.infoOpen !== false, admin = !!S.canWrite, total = d.players.length;
+    var given = d.players.filter(function (p) { return soSt.info[p.id]; }).length, pct = total ? Math.round(given * 100 / total) : 0;
+    var card = h('div', { class: 'pi-card' });
+    card.append(h('div', { class: 'pi-head' }, h('div', { class: 'pi-ico' }, '🎮'),
+      h('div', { class: 'pi-ttl' }, h('h4', null, 'Player Info'), h('p', null, 'Your eFootball User ID and device')),
+      h('span', { class: 'pi-pill ' + (open ? 'open' : 'lock') }, open ? '● OPEN' : '🔒 LOCKED')));
+    if (soSt.infoErr) { card.append(h('div', { class: 'notice' }, 'Player info is not on yet. It will start once the admin updates Firestore rules.')); if (admin) card.append(h('pre', { class: 'lg-rules' }, SO_INFO_RULES)); return card; }
+    if (!total) { card.append(h('p', { class: 'pi-note' }, 'Players can add their info here after the admin confirms their registration.')); return card; }
+    card.append(h('div', { class: 'pi-prog-w' }, h('div', { class: 'pi-prog-t' }, h('span', null, 'Info submitted'), h('b', null, given + ' / ' + total)), h('div', { class: 'pi-prog' }, h('i', { style: 'width:' + pct + '%' }))));
+    if (!open && !admin) { card.append(h('div', { class: 'pi-ban' }, h('b', null, '🔒'), h('span', null, 'This section is locked by the admin. Info can not be added or changed right now. It will open again when the admin unlocks it.'))); return card; }
+    if (!open && admin) card.append(h('div', { class: 'pi-ban adm' }, h('b', null, '🛡️'), h('span', null, 'Locked for players. As admin you can still edit anyone\'s info.')));
+    card.append(h('hr', { class: 'pi-sep' }));
+    if (!d.players.some(function (p) { return p.id === soSt.infoSel; })) { soSt.infoSel = ''; soSt.infoUid = ''; soSt.infoDev = ''; }
+    var list = d.players.slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'en'); });
     var sel = h('select', null, h('option', { value: '' }, 'Choose your name'));
-    left.forEach(function (p) { sel.append(h('option', { value: p.id }, p.name)); });
-    var uid = h('input', { type: 'text', maxlength: '40', placeholder: 'Your eFootball User ID', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
-    var dev = h('input', { type: 'text', maxlength: '40', placeholder: 'e.g. iPhone 13 / Samsung A54 / PS5', autocomplete: 'off' });
+    list.forEach(function (p) { sel.append(h('option', { value: p.id, selected: p.id === soSt.infoSel }, (soSt.info[p.id] ? '✓  ' : '') + p.name)); });
+    var uid = h('input', { type: 'text', maxlength: '40', placeholder: 'Your eFootball User ID', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', value: soSt.infoUid });
+    var dev = h('input', { type: 'text', maxlength: '40', placeholder: 'e.g. iPhone 13 / Samsung A54 / PS5', autocomplete: 'off', value: soSt.infoDev });
+    var btn = h('button', { type: 'button', class: 'btn' }, soSt.info[soSt.infoSel] ? 'Update info' : 'Submit info');
+    sel.onchange = function () {
+      var o = soSt.info[sel.value] || {}; soSt.infoSel = sel.value; soSt.infoUid = o.uid || ''; soSt.infoDev = o.dev || '';
+      uid.value = soSt.infoUid; dev.value = soSt.infoDev; btn.textContent = soSt.info[sel.value] ? 'Update info' : 'Submit info';
+    };
+    uid.oninput = function () { soSt.infoUid = uid.value; }; dev.oninput = function () { soSt.infoDev = dev.value; };
     [sel, uid, dev].forEach(function (el) { el.onfocus = function () { soSt.typing = true; }; el.onblur = function () { soSt.typing = false; }; });
-    card.append(
-      h('p', { class: 'lg-info-note' }, 'Confirmed players: choose your name and give your info. It is shown to all players so opponents can find you. You can submit only once, so check it carefully.'),
-      h('label', null, 'Your name', sel), h('label', null, 'User Id', uid), h('label', null, 'Device', dev),
-      h('button', { type: 'button', class: 'btn', onclick: function () {
-        var pid = sel.value, u = String(uid.value || '').trim(), dv = String(dev.value || '').trim();
-        if (!pid) { toast('Choose your name'); return; }
-        if (!u) { toast('Enter your User Id'); return; }
-        if (!dv) { toast('Enter your device'); return; }
-        if (soSt.info[pid] || soSt.infoBusy) { toast('Info already given'); return; }
-        soSt.infoBusy = true;
-        S.db.collection('soloInfo').doc(pid).set({ uid: u, dev: dv, ts: Date.now() }).then(function () {
-          soSt.infoBusy = false; soSt.typing = false; soSt.info[pid] = { uid: u, dev: dv }; toast('Info saved ✅'); renderView();
-        }).catch(function (e) { soSt.infoBusy = false; console.error(e); toast('Could not save. It may already be given. Contact the admin.'); });
-      } }, 'Submit info'));
+    btn.onclick = function () {
+      var pid = sel.value, u = String(uid.value || '').trim(), dv = String(dev.value || '').trim();
+      if (!pid) { toast('Choose your name'); return; }
+      if (!u) { toast('Enter your User Id'); return; }
+      if (!dv) { toast('Enter your device'); return; }
+      if (!admin && soData().infoOpen === false) { toast('This section is locked by the admin'); return; }
+      if (soSt.infoBusy) return; soSt.infoBusy = true;
+      var old = soSt.info[pid] || {};
+      S.db.collection('soloInfo').doc(pid).set({ uid: u, dev: dv, ts: old.ts || Date.now() }).then(function () {
+        soSt.infoBusy = false; soSt.typing = false; soSt.info[pid] = { uid: u, dev: dv, ts: old.ts || Date.now() };
+        soSt.infoSel = ''; soSt.infoUid = ''; soSt.infoDev = ''; toast('Info saved ✅'); renderView();
+      }).catch(function (e) { soSt.infoBusy = false; console.error(e); toast('Could not save. The admin may have locked this section.'); });
+    };
+    card.append(h('div', { class: 'pi-form' },
+      h('p', { class: 'pi-note' }, 'Choose your name and give your info. It is shown to all players so opponents can find you. You can change it later while this section is open.'),
+      h('label', { class: 'pi-f' }, h('span', null, 'Your name'), h('div', { class: 'pi-iw' }, h('i', null, '👤'), sel)),
+      h('label', { class: 'pi-f' }, h('span', null, 'User Id'), h('div', { class: 'pi-iw' }, h('i', null, '🎮'), uid)),
+      h('label', { class: 'pi-f' }, h('span', null, 'Device'), h('div', { class: 'pi-iw' }, h('i', null, '📱'), dev)),
+      btn));
+    if (admin) card.append(h('hr', { class: 'pi-sep' }), h('button', { type: 'button', class: 'btn ghost', onclick: function () { soSave({ infoOpen: !open }, open ? 'Player info locked 🔒' : 'Player info unlocked'); } }, open ? '🔒 Lock this section' : '🔓 Unlock this section'));
     return card;
   }
-  function soData() { return Object.assign({ regOpen: true, players: [], started: false, groupSize: 4, qual: 2, nextTotal: null, rounds: [], champion: null }, (S.leagues && S.leagues.solo) || {}); }
+  function soData() { return Object.assign({ infoOpen: true, regOpen: true, players: [], started: false, groupSize: 4, qual: 2, nextTotal: null, rounds: [], champion: null }, (S.leagues && S.leagues.solo) || {}); }
   function soSave(patch, msg) {
     var d = Object.assign({}, soData(), patch); d.updatedAt = Date.now();
     S.leagues = S.leagues || {}; S.leagues.solo = d; renderView();
@@ -6629,7 +6691,9 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
       } else box.append(h('div', { class: 'notice' }, 'Registration is closed.'));
     }
     box.append(soInfoCard(d));
-    var list = h('div', { class: 'lg-plist' }); d.players.forEach(function (p) { list.append(h('div', { class: 'lg-pr' }, lgAv(p, 34), h('div', { class: 'lg-pi' }, h('em', null, p.name), soInfoLine(p)))); });
+    var list = h('div', { class: 'lg-plist' }); d.players.forEach(function (p) { list.append(h('div', { class: 'lg-pr pi-row' }, lgAv(p, 40), h('div', { class: 'lg-pi' }, h('em', null, p.name), soInfoLine(p)),
+      S.canWrite ? h('div', { class: 'pi-act' }, h('button', { type: 'button', class: 'pi-ab', 'aria-label': 'Edit info of ' + p.name, onclick: function () { soInfoEdit(p.id); } }, '✎'),
+        soSt.info[p.id] ? h('button', { type: 'button', class: 'pi-ab', 'aria-label': 'Delete info of ' + p.name, onclick: function () { if (!window.confirm('Delete info of ' + p.name + '?')) return; S.db.collection('soloInfo').doc(p.id).delete().then(function () { delete soSt.info[p.id]; toast('Info deleted'); renderView(); }).catch(function () { toast('Not saved. Log in as an admin.'); }); } }, '🗑') : null) : null)); });
     box.append(h('div', { class: 'lg-card' }, h('h4', null, 'Confirmed players (' + d.players.length + ')'), d.players.length ? list : h('div', { class: 'ns-empty' }, 'No confirmed players yet.')));
     return box;
   }
@@ -6676,7 +6740,11 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
         h('button', { type: 'button', class: 'btn', onclick: function () { soSave({ players: d.players.concat([mk(r)]) }, 'Confirmed'); } }, 'Confirm'),
         h('button', { type: 'button', class: 'lg-x', 'aria-label': 'Delete', onclick: function () { S.db.collection('soloRegs').doc(r.id).delete(); } }, icoEl('x', 16))));
     });
-    box.append(c1);
+    var ic = h('div', { class: 'lg-card' }, h('h4', null, 'Player Info · ' + (d.infoOpen !== false ? 'OPEN' : 'LOCKED')),
+      h('p', { class: 'lg-key' }, d.infoOpen !== false ? 'Players can add or change their User Id and Device.' : 'Players can not add or change their info. Admin can still edit.'),
+      h('button', { type: 'button', class: 'btn', onclick: function () { soSave({ infoOpen: d.infoOpen === false }, d.infoOpen === false ? 'Player info unlocked' : 'Player info locked 🔒'); } }, d.infoOpen !== false ? '🔒 Lock player info' : '🔓 Unlock player info'));
+    if (soSt.infoErr) ic.append(h('div', { class: 'notice' }, 'Player info did not load. Publish this Firestore rule:'), h('pre', { class: 'lg-rules' }, SO_INFO_RULES));
+    box.append(ic, c1);
     var an = h('input', { type: 'text', maxlength: '30', placeholder: 'Player name' });
     box.append(h('div', { class: 'lg-card' }, h('h4', null, 'Add player manually'), an, h('button', { type: 'button', class: 'btn', onclick: function () {
       var n = String(an.value || '').trim(); if (!n) { toast('Enter a name'); return; } if (have[n.toLowerCase()]) { toast('Already added'); return; }

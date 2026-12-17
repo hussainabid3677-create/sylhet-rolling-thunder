@@ -1769,32 +1769,38 @@ button.pi-chip{cursor:pointer}button.pi-chip:active{transform:scale(.98)}
 .pi-res{display:flex;flex-direction:column;gap:8px}.pi-hit{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(255,200,87,.26);background:rgba(255,200,87,.07);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer}.pi-hit:active{transform:scale(.985)}.pi-hit em{flex:1;font-style:normal;min-width:0;word-break:break-word}.pi-hit small{flex:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7CF3A8}.pi-hit small.no{color:var(--muted)}
 .pi-hint{margin:0;padding:10px 2px;font-size:13px;color:var(--muted)}
 .pi-chosen{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,210,122,.5);background:linear-gradient(135deg,rgba(255,200,87,.16),rgba(255,200,87,.05))}.pi-chosen b{flex:1;min-width:0;font-size:17px;word-break:break-word}.pi-chosen button{flex:none;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,200,87,.4);background:transparent;color:#FFD27A;font:700 11px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-/* ---- Tournament hub (premium) ---- */
+/* ---- Tournament hub (premium, per-tournament colours) ---- */
 .th-wrap{display:flex;flex-direction:column;gap:14px}
-.th-head{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:22px 18px;border-radius:22px;border:1px solid rgba(255,200,87,.34);background:repeating-linear-gradient(115deg,rgba(255,200,87,.045) 0 2px,transparent 2px 14px),radial-gradient(120% 100% at 100% 0%,rgba(255,200,87,.22),transparent 58%),linear-gradient(160deg,#1c1610,#0b0806);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 30px rgba(255,200,87,.08)}
-.th-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#FFD27A,transparent)}
-.th-trophy{flex:none;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#1b1206;background:linear-gradient(145deg,#FFE9B4,#E7A93A 55%,#B97A14);box-shadow:0 10px 26px rgba(224,163,50,.4),0 0 0 1px rgba(255,255,255,.3) inset}
-.th-ht{min-width:0}.th-ht h3{margin:6px 0 4px;font:700 30px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.1em;text-transform:uppercase;color:#fff}.th-ht p{margin:0;font-size:13px;color:var(--muted)}
-.th-k{font:700 11px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.26em;text-transform:uppercase;color:#FFD27A}
+.th-top{display:flex;flex-direction:column;gap:6px;padding:8px 4px 0}
+.th-top h3{margin:2px 0 0;font:700 42px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.05em;text-transform:uppercase;background:linear-gradient(90deg,#fff 10%,#FFD27A 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.th-top p{margin:0;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.th-rule{height:4px;border-radius:99px;margin-top:8px;background:linear-gradient(90deg,#F0A92E 0 25%,#4DA3FF 25% 50%,#3FD68A 50% 75%,#B66CFF 75% 100%)}
+.th-k{font:700 11px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.26em;text-transform:uppercase;color:var(--a2,#FFD27A)}
 .th-list{display:flex;flex-direction:column;gap:12px}
-.th-c{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;width:100%;box-sizing:border-box;padding:16px 14px 16px 18px;border-radius:20px;border:1px solid rgba(255,200,87,.2);background:linear-gradient(160deg,#18130e,#0d0a07);color:var(--ink);text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.38);transition:transform .15s,border-color .2s}
+.th-sec{margin:6px 4px -2px;font:700 12px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.28em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px}.th-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),transparent)}
+.t-auction{--a1:#FFE3A1;--a2:#F0A92E;--a3:#B97A14;--rgb:240,169,46}
+.t-main{--a1:#CFE8FF;--a2:#4DA3FF;--a3:#1D5FD1;--rgb:77,163,255}
+.t-academy{--a1:#D2FFE6;--a2:#3FD68A;--a3:#1E9A5A;--rgb:63,214,138}
+.t-solo{--a1:#F2DAFF;--a2:#B66CFF;--a3:#7A2FD0;--rgb:182,108,255}
+.th-c{position:relative;overflow:hidden;display:flex;align-items:center;gap:15px;width:100%;box-sizing:border-box;padding:16px 14px 16px 20px;border-radius:20px;border:1px solid rgba(var(--rgb),.34);background:radial-gradient(90% 130% at 0% 50%,rgba(var(--rgb),.18),transparent 62%),linear-gradient(160deg,#16120e,#0b0907);color:var(--ink);text-align:left;font:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.38);transition:transform .15s}
 .th-c:active{transform:scale(.985)}
-.th-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#FFE3A1,#B97A14)}
-.th-c .num{position:absolute;right:12px;top:4px;font:700 52px/1 var(--f-num,'Barlow Condensed',sans-serif);color:rgba(255,200,87,.07);pointer-events:none}
-.th-c.live{border-color:rgba(124,243,168,.5);background:linear-gradient(160deg,#16201a,#0b100d);box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 28px rgba(124,243,168,.12)}.th-c.live::before{background:linear-gradient(180deg,#B8FFD2,#2FBF71)}
-.th-ic{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#1b1206;background:linear-gradient(145deg,#FFE3A1,#E0A332 55%,#B97A14);box-shadow:0 8px 20px rgba(224,163,50,.3),0 0 0 1px rgba(255,255,255,.25) inset}
-.th-c.live .th-ic{background:linear-gradient(145deg,#C9FFE0,#4FD68D 55%,#1E9A5A);box-shadow:0 8px 20px rgba(47,191,113,.35),0 0 0 1px rgba(255,255,255,.25) inset}
+.th-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--a1),var(--a3))}
+.th-c .num{position:absolute;right:12px;top:4px;font:700 52px/1 var(--f-num,'Barlow Condensed',sans-serif);color:rgba(var(--rgb),.1);pointer-events:none}
+.th-c.live{border-color:rgba(var(--rgb),.8);box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 32px rgba(var(--rgb),.3)}
+.th-c.done{opacity:.72}
+.th-ic{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#101010;background:linear-gradient(145deg,var(--a1),var(--a2) 55%,var(--a3));box-shadow:0 8px 22px rgba(var(--rgb),.38),0 0 0 1px rgba(255,255,255,.28) inset}
 .th-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;position:relative}
-.th-n{font:700 23px/1.1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.07em;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
+.th-n{font:700 24px/1.1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#fff;overflow-wrap:anywhere}
 .th-s{font-size:12.5px;color:var(--muted);line-height:1.35}
-.th-ch{flex:none;font-size:30px;line-height:1;color:#FFD27A;opacity:.8;position:relative}
+.th-ch{flex:none;font-size:32px;line-height:1;color:var(--a2);position:relative}
 .th-b{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:3px;padding:5px 10px;border-radius:99px;font:700 11px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.14em;text-transform:uppercase;border:1px solid}
-.th-b.live{color:#7CF3A8;border-color:rgba(124,243,168,.5);background:rgba(124,243,168,.1)}.th-b.open{color:#FFD27A;border-color:rgba(255,210,122,.5);background:rgba(255,210,122,.1)}.th-b.done{color:#C9C3B4;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}.th-b.soon{color:#9fb4c9;border-color:rgba(159,180,201,.35);background:rgba(159,180,201,.07)}
-.th-b .dot{width:7px;height:7px;border-radius:50%;background:#7CF3A8;box-shadow:0 0 8px #7CF3A8;animation:thp 1.3s ease-in-out infinite}
-@keyframes thp{0%,100%{opacity:1}50%{opacity:.3}}
-.th-back{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,200,87,.28);background:linear-gradient(160deg,#18130e,#0d0a07);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.th-back .bk{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:26px;line-height:1;color:#1b1206;background:linear-gradient(145deg,#FFE3A1,#E0A332);padding-bottom:3px;box-sizing:border-box}
-.th-back .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.th-back .tt small{font:700 10px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.22em;text-transform:uppercase;color:#FFD27A}.th-back .tt b{font:700 18px/1.1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.08em;text-transform:uppercase;overflow-wrap:anywhere}
+.th-b.live{color:#FF8A8A;border-color:rgba(255,122,122,.6);background:rgba(255,90,90,.13)}.th-b.open{color:var(--a1,#FFD27A);border-color:rgba(var(--rgb,255,210,122),.55);background:rgba(var(--rgb,255,210,122),.13)}.th-b.done{color:#C9C3B4;border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}.th-b.soon{color:#B7C4D3;border-color:rgba(183,196,211,.35);background:rgba(183,196,211,.08)}
+.th-b .dot,.th-pd{width:7px;height:7px;border-radius:50%;background:#FF5A5A;box-shadow:0 0 9px #FF5A5A;animation:thp 1.2s ease-in-out infinite;display:inline-block}
+@keyframes thp{0%,100%{opacity:1}50%{opacity:.25}}
+.th-back{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:1px solid rgba(var(--rgb),.42);background:radial-gradient(90% 150% at 0% 50%,rgba(var(--rgb),.16),transparent 65%),linear-gradient(160deg,#16120e,#0b0907);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.th-back .bk{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:26px;line-height:1;color:#101010;background:linear-gradient(145deg,var(--a1),var(--a2));padding-bottom:3px;box-sizing:border-box}
+.th-back .tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.th-back .tt small{font:700 10px/1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.22em;text-transform:uppercase;color:var(--a2)}.th-back .tt b{font:700 18px/1.1 var(--f-num,'Barlow Condensed',sans-serif);letter-spacing:.07em;text-transform:uppercase;overflow-wrap:anywhere}
+html[data-day-theme]:not([data-day-theme="Gold"]) .th-c,html[data-day-theme]:not([data-day-theme="Gold"]) .th-back,html[data-day-theme]:not([data-day-theme="Gold"]) .th-rule{filter:hue-rotate(var(--hue-n))}
 .dr-box{display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:14px;border:1px solid rgba(255,200,87,.28);background:rgba(255,200,87,.04)}
 .dr-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dr-sum b{flex:1;min-width:120px;color:#FFD27A;font-size:15px}.dr-sum .btn{padding:8px 12px;font-size:13px;flex:none}
 .dr-ov{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dr-gc{padding:10px;border-radius:12px;border:1px solid rgba(255,200,87,.25);background:#16110C;min-width:0}.dr-gc b{display:flex;justify-content:space-between;gap:6px;font-size:13px;letter-spacing:.06em;color:#FFD27A}.dr-gc.ok b span{color:#7CF3A8}.dr-gc.bad b span{color:#FF9D6B}.dr-gc p{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted);word-break:break-word}
@@ -6411,10 +6417,10 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     });
   }
   var TH_ITEMS = [
-    { k: 'auction', ic: 'trophy', kick: 'SRT · Auction', name: 'Auction Tournament', sub: 'Fixtures, results and standings' },
-    { k: 'main', ic: 'users', kick: 'SRT · Main Team', name: 'Main Team League', sub: 'SRT Premier League' },
-    { k: 'academy', ic: 'spark', kick: 'SRT · Academy', name: 'Academy League', sub: 'SRT Rising League' },
-    { k: 'solo', ic: 'medal', kick: 'SRT · Intra', name: 'Intra Solo Tournament', sub: 'SRT- Intra Solo Tournament' }
+    { k: 'auction', ic: 'trophy', kick: 'SRT · Auction', name: 'Auction Tournament' },
+    { k: 'main', ic: 'users', kick: 'SRT · Main Team', name: 'SRT Premier League' },
+    { k: 'academy', ic: 'spark', kick: 'SRT · Academy', name: 'SRT-Rising League' },
+    { k: 'solo', ic: 'medal', kick: 'SRT · Intra', name: 'Intra Solo Tournament' }
   ];
   function thStat(k) {
     if (k === 'auction') return { c: 'open', t: 'Open' };
@@ -6432,6 +6438,14 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     if (played > 0) return { c: 'live', t: 'Live · ' + played + '/' + fx.length + ' played' };
     return { c: 'soon', t: 'Starts soon' };
   }
+  function thSub(k) {
+    if (k === 'auction') return 'Fixtures, results and standings';
+    if (!lgSt.loaded) return '';
+    if (k === 'solo') { var n = soData().players.length; return n ? n + ' players' : ''; }
+    var L = lgData(k), tn = (L.teams || []).length, fx = L.fixtures || [], pl = fx.filter(function (f) { return f.hs != null && f.as != null; }).length;
+    if (!tn) return '';
+    return tn + ' players' + (fx.length ? ' · ' + pl + '/' + fx.length + ' matches played' : '');
+  }
   function thBadge(st) { return h('span', { class: 'th-b ' + st.c }, st.c === 'live' ? h('i', { class: 'dot' }) : null, st.t); }
   function thOpen(k) {
     lgSt.sel = k; lgSt.fx = null; var tf = document.getElementById('tfHost'); if (tf) tf.hidden = k !== 'auction';
@@ -6440,22 +6454,27 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   function lgHub() {
     lgListen();
     if (!lgSt.sel) {
-      var wrap = h('div', { class: 'th-wrap' }, h('section', { class: 'th-head' }, h('div', { class: 'th-trophy' }, icoEl('trophy', 34)),
-        h('div', { class: 'th-ht' }, h('span', { class: 'th-k' }, 'Sylhet Rolling Thunder'), h('h3', null, 'Tournaments'), h('p', null, 'Tap a competition to open it'))));
-      var list = h('div', { class: 'th-list' });
-      TH_ITEMS.forEach(function (it, i) {
-        var st = thStat(it.k);
-        list.append(h('button', { type: 'button', class: 'th-c' + (st.c === 'live' ? ' live' : ''), onclick: function () { thOpen(it.k); } },
+      var rank = { live: 0, open: 1, soon: 2, done: 3 };
+      var arr = TH_ITEMS.map(function (it, i) { return { it: it, i: i, st: thStat(it.k) }; }).sort(function (x, y) { return rank[x.st.c] - rank[y.st.c] || x.i - y.i; });
+      var liveN = arr.filter(function (x) { return x.st.c === 'live'; }).length, doneN = arr.filter(function (x) { return x.st.c === 'done'; }).length;
+      var wrap = h('div', { class: 'th-wrap' }, h('section', { class: 'th-top' }, h('span', { class: 'th-k' }, 'Sylhet Rolling Thunder'), h('h3', null, 'Competitions'),
+        h('p', null, liveN ? h('i', { class: 'th-pd' }) : null, liveN ? liveN + ' running now · tap to open' : 'Tap a competition to open it'), h('div', { class: 'th-rule' })));
+      var list = h('div', { class: 'th-list' }), prev = '';
+      arr.forEach(function (x, i) {
+        var g = x.st.c === 'live' ? 'Running now' : x.st.c === 'done' ? 'Completed' : (liveN ? 'Other competitions' : '');
+        if (g && g !== prev) list.append(h('div', { class: 'th-sec' }, g)); prev = g || prev;
+        var it = x.it, st = x.st, sub = thSub(it.k);
+        list.append(h('button', { type: 'button', class: 'th-c t-' + it.k + (st.c === 'live' ? ' live' : st.c === 'done' ? ' done' : ''), onclick: function () { thOpen(it.k); } },
           h('span', { class: 'num', 'aria-hidden': 'true' }, '0' + (i + 1)),
           h('span', { class: 'th-ic' }, icoEl(it.ic, 28)),
-          h('span', { class: 'th-tx' }, h('span', { class: 'th-k' }, it.kick), h('span', { class: 'th-n' }, it.name), h('span', { class: 'th-s' }, it.sub), thBadge(st)),
+          h('span', { class: 'th-tx' }, h('span', { class: 'th-k' }, it.kick), h('span', { class: 'th-n' }, it.name), sub ? h('span', { class: 'th-s' }, sub) : null, thBadge(st)),
           h('span', { class: 'th-ch', 'aria-hidden': 'true' }, '›')));
       });
       wrap.append(list); return wrap;
     }
     var cur = TH_ITEMS.filter(function (x) { return x.k === lgSt.sel; })[0] || TH_ITEMS[0];
-    return h('button', { type: 'button', class: 'th-back', 'aria-label': 'Back to all tournaments', onclick: function () { lgSt.sel = ''; lgSt.fx = null; var tf = document.getElementById('tfHost'); if (tf) tf.hidden = true; renderView(); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-      h('span', { class: 'bk' }, '‹'), h('span', { class: 'tt' }, h('small', null, 'All tournaments'), h('b', null, cur.name)), thBadge(thStat(cur.k)));
+    return h('button', { type: 'button', class: 'th-back t-' + cur.k, 'aria-label': 'Back to all competitions', onclick: function () { lgSt.sel = ''; lgSt.fx = null; var tf = document.getElementById('tfHost'); if (tf) tf.hidden = true; renderView(); window.scrollTo({ top: 0, behavior: 'smooth' }); } },
+      h('span', { class: 'bk' }, '‹'), h('span', { class: 'tt' }, h('small', null, 'All competitions'), h('b', null, cur.name)), thBadge(thStat(cur.k)));
   }
   function lgTableView(k, d) {
     var rows = lgTable(d), q = lgQ(k), box = h('div', { class: 'lg-tbl' });

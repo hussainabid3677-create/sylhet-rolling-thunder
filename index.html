@@ -6650,7 +6650,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   /* ---------- SRT Intra Solo Tournament ---------- */
   var SO_NAME = 'SRT- Intra Solo Tournament', SO_PRIZE = '5K';
   var SO_RULES = "match /soloRegs/{id} {\n  allow create: if request.resource.data.name is string\n    && request.resource.data.name.size() < 40;\n  allow read, update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
-  var soSt = { infoQ: '', infoSel: '', infoUid: '', infoDev: '', info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, busy: false, q: '', reps: [], repOn: false };
+  var soSt = { infoQ: '', infoSel: '', infoUid: '', infoDev: '', info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, gp: null, busy: false, q: '', reps: [], repOn: false };
   var SO_INFO_RULES = "function soInfoOpen() {\n  return !exists(/databases/$(database)/documents/leagues/solo)\n    || get(/databases/$(database)/documents/leagues/solo).data.get('infoOpen', true) == true;\n}\n\nmatch /soloInfo/{id} {\n  allow read: if true;\n  allow create, update: if request.resource.data.keys().hasOnly(['uid', 'dev', 'ts'])\n    && request.resource.data.uid is string\n    && request.resource.data.uid.size() > 0 && request.resource.data.uid.size() <= 40\n    && request.resource.data.dev is string\n    && request.resource.data.dev.size() > 0 && request.resource.data.dev.size() <= 40\n    && (isAdmin() || soInfoOpen());\n  allow delete: if isAdmin();\n}";
   function soListenInfo() {
     if (!S.db || soSt.infoOn) return; soSt.infoOn = true;
@@ -6899,7 +6899,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   }
   function soFx(r, f, pm, mine) {
     var A = pm[f.h], B = pm[f.a]; if (!A || !B) return null;
-    var done = f.hs != null && f.as != null, can = S.canWrite || (mine && !done), key = (mine ? 'm' : 'g') + f.id, rep = null;
+    var done = f.hs != null && f.as != null, can = S.canWrite || (mine && !done), key = (mine ? (mine === true ? 'm' : mine) : 'g') + f.id, rep = null;
     soSt.reps.forEach(function (x) { if (x.rn === r.no && x.fx === f.id && (!rep || x.ts > rep.ts)) rep = x; });
     var row = h('div', { class: 'lg-fx' + (done ? ' done' : '') + (can ? ' adm' : '') });
     var tA = h('span', { class: 'lg-tm h' }, h('em', null, A.name), lgAv(A, 30)), tB = h('span', { class: 'lg-tm a' }, lgAv(B, 30), h('em', null, B.name));
@@ -6955,22 +6955,30 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     box.append(h('div', { class: 'lg-card' }, h('h4', null, 'Confirmed players (' + d.players.length + ')'), d.players.length ? list : h('div', { class: 'ns-empty' }, 'No confirmed players yet.')));
     return box;
   }
-  function soRounds(d) {
+  function soRounds(d, mode) {
     var box = h('div', { class: 'lg-fxw' });
     if (!d.rounds.length) { box.append(h('div', { class: 'ns-empty' }, 'Groups will be published when the tournament starts.')); return box; }
     var cur = soSt.rd; if (cur == null || !d.rounds[cur]) cur = d.rounds.length - 1; soSt.rd = cur;
     var chips = h('div', { class: 'lg-rounds' }); d.rounds.forEach(function (r, i) { chips.append(h('button', { type: 'button', class: 'lg-rc' + (i === cur ? ' on' : ''), onclick: function () { soSt.rd = i; soSt.fx = null; renderView(); } }, 'R' + r.no)); });
     var r = d.rounds[cur], pm = {}; d.players.forEach(function (p) { pm[p.id] = p; });
     box.append(chips, h('h4', { class: 'lg-rt' }, 'Round ' + r.no + ' · ' + r.groups.length + ' group(s) · top ' + r.qual + ' qualify' + (r.nextTotal ? ' · ' + r.nextTotal + ' advance' : '')));
-    r.groups.forEach(function (g) {
+    var tbl = mode === 'table', sel = soSt.gp;
+    if (!r.groups.some(function (g) { return g.id === sel; })) sel = r.groups[0].id;
+    if (tbl) { var gc = h('div', { class: 'lg-rounds', style: 'flex-wrap:wrap' }); r.groups.forEach(function (g) { gc.append(h('button', { type: 'button', class: 'lg-rc' + (g.id === sel ? ' on' : ''), onclick: function () { soSt.gp = g.id; renderView(); } }, g.name.replace('Group ', ''))); }); box.append(gc); }
+    r.groups.filter(function (g) { return tbl && g.id === sel; }).forEach(function (g) {
       var tb = h('div', { class: 'lg-tbl' }, h('div', { class: 'lg-tr lg-th' }, h('span', null, '#'), h('span', { class: 'lg-pl' }, g.name), h('span', null, 'P'), h('span', null, 'W'), h('span', null, 'D'), h('span', null, 'L'), h('span', null, 'GD'), h('span', { class: 'lg-pts' }, 'Pts')));
       soStand(r, g).forEach(function (x, i) { var p = pm[x.id] || { name: '?' };
         tb.append(h('div', { class: 'lg-tr' + (i < r.qual ? ' q' : '') }, h('span', { class: 'lg-rk' }, String(i + 1)), h('span', { class: 'lg-pl' }, lgAv(p, 28), h('em', null, p.name)), h('span', null, String(x.p)), h('span', null, String(x.w)), h('span', null, String(x.d)), h('span', null, String(x.l)), h('span', null, (x.gd > 0 ? '+' : '') + x.gd), h('span', { class: 'lg-pts' }, String(x.pts)))); });
       box.append(tb);
-      r.fixtures.filter(function (f) { return f.g === g.id; }).forEach(function (f) { var row = soFx(r, f, pm); if (row) box.append(row); });
     });
-    if (r.adv) box.append(h('p', { class: 'lg-key' }, h('i', null), 'Advanced (' + r.adv.length + '): ' + r.adv.map(function (id) { return (pm[id] || {}).name; }).join(', ')));
-    if (S.canWrite) box.append(h('p', { class: 'lg-key' }, 'Admin: tap a match to enter or edit the score.'));
+    var gn = {}, days = {}; r.groups.forEach(function (g) { gn[g.id] = g.name; });
+    r.fixtures.forEach(function (f) { (days[f.rd || 1] = days[f.rd || 1] || []).push(f); });
+    if (!tbl) Object.keys(days).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) {
+      box.append(h('h4', { class: 'lg-rt' }, 'Match Day ' + k));
+      days[k].forEach(function (f) { var row = soFx(r, f, pm, 'd'); if (row) box.append(h('div', { class: 'lg-key', style: 'margin:6px 2px 2px' }, gn[f.g] || ''), row); });
+    });
+    if (r.adv && tbl) box.append(h('p', { class: 'lg-key' }, h('i', null), 'Advanced (' + r.adv.length + '): ' + r.adv.map(function (id) { return (pm[id] || {}).name; }).join(', ')));
+    if (!tbl) box.append(h('p', { class: 'lg-key' }, S.canWrite ? 'Admin: tap a match to enter or edit the score.' : 'Tap your match to submit the score. Admin will confirm it.'));
     return box;
   }
   function soManage(d) {
@@ -7107,11 +7115,11 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
       sin.oninput = function () { soSt.q = sin.value; soFill(sres, d); };
       soFill(sres, d); root.append(h('div', { class: 'lg-card' }, h('h4', null, 'My matches'), sin), sres);
     }
-    var tabs = [['home', 'Register'], ['rounds', 'Rounds'], ['stats', 'Stats']]; if (S.canWrite) tabs.push(['manage', 'Manage']);
+    var tabs = [['home', 'Register'], ['rounds', 'Fixtures'], ['table', 'Table'], ['stats', 'Stats']]; if (S.canWrite) tabs.push(['manage', 'Manage']);
     var cur = soSt.tab; if (cur === 'manage' && !S.canWrite) cur = 'home';
     var bar = h('div', { class: 'lg-tabs', role: 'tablist' });
     tabs.forEach(function (t) { bar.append(h('button', { type: 'button', role: 'tab', class: cur === t[0] ? 'on' : '', 'aria-selected': cur === t[0] ? 'true' : 'false', onclick: function () { soSt.tab = t[0]; soSt.fx = null; renderView(); } }, t[1])); });
-    root.append(bar, cur === 'manage' ? soManage(d) : cur === 'rounds' ? soRounds(d) : cur === 'stats' ? soStats(d) : soHome(d));
+    root.append(bar, cur === 'manage' ? soManage(d) : cur === 'rounds' ? soRounds(d) : cur === 'table' ? soRounds(d, 'table') : cur === 'stats' ? soStats(d) : soHome(d));
     return root;
   }
   function tournamentView() {

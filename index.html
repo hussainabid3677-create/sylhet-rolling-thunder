@@ -1981,7 +1981,23 @@ html[data-day-theme]:not([data-day-theme="Gold"]) iframe,html[data-day-theme]:no
 .sl-heat{gap:5px}
 html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(var(--hue-n))}
 </style>
-<style>.lg-hub{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.lg-hub .lg-hc{min-width:0}</style></head>
+<style>.lg-hub{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.lg-hub .lg-hc{min-width:0}</style><style>
+.so-fxc{--gc:#f2c45a;position:relative;margin:0 0 14px;border-radius:20px;padding:1.5px;background:linear-gradient(135deg,var(--gc),rgba(255,255,255,.04) 55%,var(--gc));box-shadow:0 10px 28px -14px var(--gc)}
+.so-fxc .so-in{border-radius:19px;overflow:hidden;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--gc) 16%,transparent),transparent 60%),linear-gradient(180deg,#17151a,#0b0a0d)}
+.so-fxh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0}
+.so-gp{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#0b0b0b;background:var(--gc);padding:5px 11px;border-radius:999px}
+.so-st{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gc)}
+.so-st i{width:8px;height:8px;border-radius:50%;background:var(--gc);animation:soPulse 1.7s infinite}
+.so-st.ft{opacity:.65}.so-st.ft i{animation:none}
+@keyframes soPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gc) 75%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.so-fxc .lg-fx{border:0!important;background:transparent!important;box-shadow:none!important;margin:0!important}
+.so-fxc .lg-sc{color:var(--gc)}
+.so-fxc.done{opacity:.8}
+.lg-rt.so-md{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
+.lg-rt.so-md span{font-size:11px;letter-spacing:.12em;opacity:.75}
+.lg-rt.so-md.fin{opacity:.6}
+@media (prefers-reduced-motion:reduce){.so-st i{animation:none}}
+</style></head>
 <body>
 <div id="srtSplash" aria-hidden="true"><img src="logo.webp" alt=""></div>
 <div class="wrap">
@@ -6960,6 +6976,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     box.append(h('div', { class: 'lg-card' }, h('h4', null, 'Confirmed players (' + d.players.length + ')'), d.players.length ? list : h('div', { class: 'ns-empty' }, 'No confirmed players yet.')));
     return box;
   }
+  var SO_COL = ['#f2c45a', '#ff7a45', '#4cd6a0', '#5aa9ff', '#c27bff', '#ff5c8a', '#35d0e8', '#b6e03f'];
   function soRounds(d, mode) {
     var box = h('div', { class: 'lg-fxw' });
     if (!d.rounds.length) { box.append(h('div', { class: 'ns-empty' }, 'Groups will be published when the tournament starts.')); return box; }
@@ -6969,7 +6986,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     box.append(chips, h('h4', { class: 'lg-rt' }, 'Round ' + r.no + ' · ' + r.groups.length + ' group(s) · top ' + r.qual + ' qualify' + (r.nextTotal ? ' · ' + r.nextTotal + ' advance' : '')));
     var tbl = mode === 'table', sel = soSt.gp;
     if (!r.groups.some(function (g) { return g.id === sel; })) sel = r.groups[0].id;
-    if (tbl) { var gc = h('div', { class: 'lg-rounds', style: 'flex-wrap:wrap' }); r.groups.forEach(function (g) { gc.append(h('button', { type: 'button', class: 'lg-rc' + (g.id === sel ? ' on' : ''), onclick: function () { soSt.gp = g.id; renderView(); } }, g.name.replace('Group ', ''))); }); box.append(gc); }
+    if (tbl) { var gc = h('div', { class: 'lg-rounds', style: 'flex-wrap:wrap' }); r.groups.forEach(function (g, gi) { gc.append(h('button', { type: 'button', style: 'border-bottom:3px solid ' + SO_COL[gi % SO_COL.length], class: 'lg-rc' + (g.id === sel ? ' on' : ''), onclick: function () { soSt.gp = g.id; renderView(); } }, g.name.replace('Group ', ''))); }); box.append(gc); }
     r.groups.filter(function (g) { return tbl && g.id === sel; }).forEach(function (g) {
       var tb = h('div', { class: 'lg-tbl' }, h('div', { class: 'lg-tr lg-th' }, h('span', null, '#'), h('span', { class: 'lg-pl' }, g.name), h('span', null, 'P'), h('span', null, 'W'), h('span', null, 'D'), h('span', null, 'L'), h('span', null, 'GD'), h('span', { class: 'lg-pts' }, 'Pts')));
       soStand(r, g).forEach(function (x, i) { var p = pm[x.id] || { name: '?' };
@@ -6983,9 +7000,15 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
         fl.replaceChildren(); var q = String(soSt.fq || '').trim().toLowerCase(), days = {}, cnt = 0;
         r.fixtures.forEach(function (f) { var A = pm[f.h], B = pm[f.a]; if (!A || !B) return; if (q && (A.name + ' ' + B.name).toLowerCase().indexOf(q) < 0) return; (days[f.rd || 1] = days[f.rd || 1] || []).push(f); cnt++; });
         if (!cnt) { fl.append(h('div', { class: 'ns-empty' }, 'No match found.')); return; }
-        Object.keys(days).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) {
-          fl.append(h('h4', { class: 'lg-rt' }, 'Match Day ' + k));
-          days[k].forEach(function (f) { var row = soFx(r, f, pm, 'd'); if (row) fl.append(h('div', { class: 'lg-key', style: 'margin:6px 2px 2px' }, gn[f.g] || ''), row); });
+        var isDone = function (f) { return f.hs != null && f.as != null; }, ks = Object.keys(days).map(Number).sort(function (a, b) { return a - b; });
+        var openD = ks.filter(function (k) { return !days[k].every(isDone); }), shut = ks.filter(function (k) { return days[k].every(isDone); });
+        openD.concat(shut).forEach(function (k) {
+          var list = days[k].filter(function (f) { return !isDone(f); }).concat(days[k].filter(isDone)), nd = days[k].filter(isDone).length, fin = nd === list.length, now = k === openD[0];
+          fl.append(h('h4', { class: 'lg-rt so-md' + (fin ? ' fin' : '') }, 'Match Day ' + k, h('span', null, fin ? '✓ Completed' : nd + '/' + list.length + ' played')));
+          list.forEach(function (f) {
+            var gi = Math.max(0, r.groups.map(function (g) { return g.id; }).indexOf(f.g)), col = SO_COL[gi % SO_COL.length], row = soFx(r, f, pm, 'd'); if (!row) return;
+            fl.append(h('div', { class: 'so-fxc' + (isDone(f) ? ' done' : ''), style: '--gc:' + col }, h('div', { class: 'so-in' }, h('div', { class: 'so-fxh' }, h('span', { class: 'so-gp' }, gn[f.g] || ''), h('span', { class: 'so-st' + (isDone(f) ? ' ft' : '') }, h('i', null), isDone(f) ? 'FULL TIME' : now ? 'PLAY NOW' : 'UPCOMING')), row)));
+          });
         });
       };
       fin.oninput = function () { soSt.fq = fin.value; fillFx(); };

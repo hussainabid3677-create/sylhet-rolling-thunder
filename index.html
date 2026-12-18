@@ -6741,9 +6741,14 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     if (admin) card.append(h('hr', { class: 'pi-sep' }), h('button', { type: 'button', class: 'btn ghost', onclick: function () { soSave({ infoOpen: !open }, open ? 'Player info locked 🔒' : 'Player info unlocked'); } }, open ? '🔒 Lock this section' : '🔓 Unlock this section'));
     return card;
   }
-  function soData() { return Object.assign({ infoOpen: true, regOpen: true, players: [], started: false, groupSize: 4, qual: 2, nextTotal: null, rounds: [], champion: null }, (S.leagues && S.leagues.solo) || {}); }
+  function soRaw() { return Object.assign({ infoOpen: true, regOpen: true, players: [], started: false, groupSize: 4, qual: 2, nextTotal: null, rounds: [], champion: null }, (S.leagues && S.leagues.solo) || {}); }
+  function soData() {
+    var d = soRaw(); if (!soSt.reps.length || !d.rounds.length) return d; var best = {};
+    soSt.reps.forEach(function (z) { var key = z.rn + '|' + z.fx; if (!best[key] || z.ts < best[key].ts) best[key] = z; });
+    return Object.assign({}, d, { rounds: d.rounds.map(function (r) { return Object.assign({}, r, { fixtures: r.fixtures.map(function (f) { var z = f.hs == null ? best[r.no + '|' + f.id] : null; return z ? Object.assign({}, f, { hs: z.hs, as: z.as, src: 'p' }) : f; }) }); }) });
+  }
   function soSave(patch, msg) {
-    var d = Object.assign({}, soData(), patch); d.updatedAt = Date.now();
+    var d = Object.assign({}, soRaw(), patch); d.updatedAt = Date.now();
     S.leagues = S.leagues || {}; S.leagues.solo = d; renderView();
     return S.db.doc('leagues/solo').set(d).then(function () { toast(msg || 'Saved'); }).catch(function (e) { console.error(e); toast('Not saved. Log in as an admin.'); });
   }
@@ -6880,8 +6885,8 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   function soNum(label, val, ph) { var i = h('input', { type: 'number', inputmode: 'numeric', min: '1', max: '999', value: val == null ? '' : String(val), placeholder: ph || '' }); return [h('label', null, label, i), i]; }
   function soSetFx(no, id, x, y) {
     soSt.fx = null;
-    if (x != null) soSt.reps.filter(function (z) { return z.rn === no && z.fx === id; }).forEach(function (z) { S.db.collection('soloScores').doc(z.id).delete().catch(function () {}); });
-    var rs = soData().rounds.map(function (r) { return r.no !== no ? r : Object.assign({}, r, { fixtures: r.fixtures.map(function (f) { return f.id === id ? Object.assign({}, f, { hs: x, as: y }) : f; }) }); });
+    soSt.reps.filter(function (z) { return z.rn === no && z.fx === id; }).forEach(function (z) { S.db.collection('soloScores').doc(z.id).delete().catch(function () {}); });
+    var rs = soRaw().rounds.map(function (r) { return r.no !== no ? r : Object.assign({}, r, { fixtures: r.fixtures.map(function (f) { return f.id === id ? Object.assign({}, f, { hs: x, as: y }) : f; }) }); });
     soSave({ rounds: rs }, x == null ? 'Result cleared' : 'Result saved');
   }
   function soFind(d, rn, id) { var r = d.rounds.filter(function (x) { return x.no === rn; })[0]; if (!r) return null; var f = r.fixtures.filter(function (x) { return x.id === id; })[0]; return f ? { r: r, f: f } : null; }
@@ -6894,7 +6899,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   }
   function soReport(no, id, x, y) {
     soSt.fx = null;
-    S.db.collection('soloScores').add({ rn: no, fx: id, hs: x, as: y, ts: Date.now() }).then(function () { toast('Score sent. Admin will confirm it.'); }).catch(function (e) { console.error(e); toast('Could not send the score. Try again later.'); });
+    S.db.collection('soloScores').add({ rn: no, fx: id, hs: x, as: y, ts: Date.now() }).then(function () { toast('Score submitted.'); }).catch(function (e) { console.error(e); toast('Could not send the score. Try again later.'); });
     renderView();
   }
   function soFx(r, f, pm, mine) {
@@ -6913,7 +6918,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
       return row;
     }
     row.append(tA, h('span', { class: 'lg-sc' }, done ? f.hs + ' – ' + f.as : 'vs'), tB);
-    if (rep && !done) row.append(h('div', { class: 'lg-key', style: 'flex-basis:100%;width:100%;text-align:center' }, 'Pending: ' + rep.hs + ' – ' + rep.as + ' (waiting for admin)'));
+    if (f.src === 'p' && S.canWrite) row.append(h('div', { class: 'lg-key', style: 'flex-basis:100%;width:100%;text-align:center' }, 'Player score · tap to edit'));
     else if (mine && !done) row.append(h('div', { class: 'lg-key', style: 'flex-basis:100%;width:100%;text-align:center' }, 'Tap to submit the score'));
     if (can) { row.setAttribute('role', 'button'); row.tabIndex = 0; row.onclick = function () { soSt.fx = key; renderView(); }; }
     return row;
@@ -6987,7 +6992,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
       fillFx(); box.prepend(h('div', { class: 'lg-key', style: 'margin:0 2px 8px;font-weight:700;letter-spacing:.14em' }, 'FIND YOUR MATCH'), fin); box.append(fl);
     }
     if (r.adv && tbl) box.append(h('p', { class: 'lg-key' }, h('i', null), 'Advanced (' + r.adv.length + '): ' + r.adv.map(function (id) { return (pm[id] || {}).name; }).join(', ')));
-    if (!tbl) box.append(h('p', { class: 'lg-key' }, S.canWrite ? 'Admin: tap a match to enter or edit the score.' : 'Tap your match to submit the score. Admin will confirm it.'));
+    if (!tbl) box.append(h('p', { class: 'lg-key' }, S.canWrite ? 'Admin: tap a match to enter or edit the score.' : 'Tap your match to submit the score. Only the admin can change it afterwards.'));
     return box;
   }
   function soManage(d) {
@@ -6996,13 +7001,12 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     var pend = soSt.regs.filter(function (r) { return !have[String(r.name).toLowerCase()]; });
     var mk = function (r) { return { id: 's' + r.id, name: r.name }; };
     if (soSt.reps.length) {
-      var cp = h('div', { class: 'lg-card' }, h('h4', null, 'Pending scores (' + soSt.reps.length + ')')), pm0 = {};
+      var cp = h('div', { class: 'lg-card' }, h('h4', null, 'Latest player scores (' + soSt.reps.length + ')')), pm0 = {};
       d.players.forEach(function (p) { pm0[p.id] = p; });
-      soSt.reps.slice().sort(function (a, b) { return a.ts - b.ts; }).forEach(function (x) {
+      soSt.reps.slice().sort(function (a, b) { return b.ts - a.ts; }).slice(0, 15).forEach(function (x) {
         var fd = soFind(d, x.rn, x.fx), lab = fd && pm0[fd.f.h] && pm0[fd.f.a] ? pm0[fd.f.h].name + ' ' + x.hs + ' – ' + x.as + ' ' + pm0[fd.f.a].name : 'Old match';
         cp.append(h('div', { class: 'lg-pr' }, h('em', null, lab),
-          fd ? h('button', { type: 'button', class: 'btn', onclick: function () { soSetFx(x.rn, x.fx, x.hs, x.as); } }, 'Approve') : null,
-          h('button', { type: 'button', class: 'lg-x', 'aria-label': 'Reject', onclick: function () { S.db.collection('soloScores').doc(x.id).delete(); } }, icoEl('x', 16))));
+          h('button', { type: 'button', class: 'lg-x', 'aria-label': 'Remove score', onclick: function () { S.db.collection('soloScores').doc(x.id).delete(); } }, icoEl('x', 16))));
       });
       box.append(cp);
     }

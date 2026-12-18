@@ -6973,7 +6973,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
     });
     var gn = {}; r.groups.forEach(function (g) { gn[g.id] = g.name; });
     if (!tbl) {
-      var fin = h('input', { type: 'search', placeholder: 'Search your name to find your match', value: soSt.fq || '' }), fl = h('div', { class: 'lg-fxw' });
+      var fin = h('input', { type: 'search', placeholder: 'Type your name to find your match', value: soSt.fq || '', style: 'display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;min-height:54px;padding:14px 16px 14px 48px!important;font-size:17px!important;margin:0 0 14px;border:2px solid #f2c45a!important;border-radius:16px!important;box-shadow:0 0 0 4px rgba(242,196,90,.14)' }), fl = h('div', { class: 'lg-fxw' });
       var fillFx = function () {
         fl.replaceChildren(); var q = String(soSt.fq || '').trim().toLowerCase(), days = {}, cnt = 0;
         r.fixtures.forEach(function (f) { var A = pm[f.h], B = pm[f.a]; if (!A || !B) return; if (q && (A.name + ' ' + B.name).toLowerCase().indexOf(q) < 0) return; (days[f.rd || 1] = days[f.rd || 1] || []).push(f); cnt++; });
@@ -6984,7 +6984,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
         });
       };
       fin.oninput = function () { soSt.fq = fin.value; fillFx(); };
-      fillFx(); box.prepend(fin); box.append(fl);
+      fillFx(); box.prepend(h('div', { class: 'lg-key', style: 'margin:0 2px 8px;font-weight:700;letter-spacing:.14em' }, 'FIND YOUR MATCH'), fin); box.append(fl);
     }
     if (r.adv && tbl) box.append(h('p', { class: 'lg-key' }, h('i', null), 'Advanced (' + r.adv.length + '): ' + r.adv.map(function (id) { return (pm[id] || {}).name; }).join(', ')));
     if (!tbl) box.append(h('p', { class: 'lg-key' }, S.canWrite ? 'Admin: tap a match to enter or edit the score.' : 'Tap your match to submit the score. Admin will confirm it.'));

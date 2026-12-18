@@ -6650,7 +6650,7 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
   /* ---------- SRT Intra Solo Tournament ---------- */
   var SO_NAME = 'SRT- Intra Solo Tournament', SO_PRIZE = '5K';
   var SO_RULES = "match /soloRegs/{id} {\n  allow create: if request.resource.data.name is string\n    && request.resource.data.name.size() < 40;\n  allow read, update, delete: if request.auth != null\n    && exists(/databases/$(database)/documents/admins/$(request.auth.token.email.lower()));\n}";
-  var soSt = { infoQ: '', infoSel: '', infoUid: '', infoDev: '', info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, gp: null, busy: false, q: '', reps: [], repOn: false };
+  var soSt = { infoQ: '', infoSel: '', infoUid: '', infoDev: '', info: {}, infoErr: false, infoOn: false, infoBusy: false, tab: 'home', regs: [], regsErr: false, listening: false, fx: null, rd: null, gp: null, fq: '', busy: false, q: '', reps: [], repOn: false };
   var SO_INFO_RULES = "function soInfoOpen() {\n  return !exists(/databases/$(database)/documents/leagues/solo)\n    || get(/databases/$(database)/documents/leagues/solo).data.get('infoOpen', true) == true;\n}\n\nmatch /soloInfo/{id} {\n  allow read: if true;\n  allow create, update: if request.resource.data.keys().hasOnly(['uid', 'dev', 'ts'])\n    && request.resource.data.uid is string\n    && request.resource.data.uid.size() > 0 && request.resource.data.uid.size() <= 40\n    && request.resource.data.dev is string\n    && request.resource.data.dev.size() > 0 && request.resource.data.dev.size() <= 40\n    && (isAdmin() || soInfoOpen());\n  allow delete: if isAdmin();\n}";
   function soListenInfo() {
     if (!S.db || soSt.infoOn) return; soSt.infoOn = true;
@@ -6971,12 +6971,21 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
         tb.append(h('div', { class: 'lg-tr' + (i < r.qual ? ' q' : '') }, h('span', { class: 'lg-rk' }, String(i + 1)), h('span', { class: 'lg-pl' }, lgAv(p, 28), h('em', null, p.name)), h('span', null, String(x.p)), h('span', null, String(x.w)), h('span', null, String(x.d)), h('span', null, String(x.l)), h('span', null, (x.gd > 0 ? '+' : '') + x.gd), h('span', { class: 'lg-pts' }, String(x.pts)))); });
       box.append(tb);
     });
-    var gn = {}, days = {}; r.groups.forEach(function (g) { gn[g.id] = g.name; });
-    r.fixtures.forEach(function (f) { (days[f.rd || 1] = days[f.rd || 1] || []).push(f); });
-    if (!tbl) Object.keys(days).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) {
-      box.append(h('h4', { class: 'lg-rt' }, 'Match Day ' + k));
-      days[k].forEach(function (f) { var row = soFx(r, f, pm, 'd'); if (row) box.append(h('div', { class: 'lg-key', style: 'margin:6px 2px 2px' }, gn[f.g] || ''), row); });
-    });
+    var gn = {}; r.groups.forEach(function (g) { gn[g.id] = g.name; });
+    if (!tbl) {
+      var fin = h('input', { type: 'search', placeholder: 'Search your name to find your match', value: soSt.fq || '' }), fl = h('div', { class: 'lg-fxw' });
+      var fillFx = function () {
+        fl.replaceChildren(); var q = String(soSt.fq || '').trim().toLowerCase(), days = {}, cnt = 0;
+        r.fixtures.forEach(function (f) { var A = pm[f.h], B = pm[f.a]; if (!A || !B) return; if (q && (A.name + ' ' + B.name).toLowerCase().indexOf(q) < 0) return; (days[f.rd || 1] = days[f.rd || 1] || []).push(f); cnt++; });
+        if (!cnt) { fl.append(h('div', { class: 'ns-empty' }, 'No match found.')); return; }
+        Object.keys(days).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) {
+          fl.append(h('h4', { class: 'lg-rt' }, 'Match Day ' + k));
+          days[k].forEach(function (f) { var row = soFx(r, f, pm, 'd'); if (row) fl.append(h('div', { class: 'lg-key', style: 'margin:6px 2px 2px' }, gn[f.g] || ''), row); });
+        });
+      };
+      fin.oninput = function () { soSt.fq = fin.value; fillFx(); };
+      fillFx(); box.prepend(fin); box.append(fl);
+    }
     if (r.adv && tbl) box.append(h('p', { class: 'lg-key' }, h('i', null), 'Advanced (' + r.adv.length + '): ' + r.adv.map(function (id) { return (pm[id] || {}).name; }).join(', ')));
     if (!tbl) box.append(h('p', { class: 'lg-key' }, S.canWrite ? 'Admin: tap a match to enter or edit the score.' : 'Tap your match to submit the score. Admin will confirm it.'));
     return box;
@@ -7110,11 +7119,6 @@ html[data-day-theme]:not([data-day-theme="Gold"]) svg image{filter:hue-rotate(va
       h('div', { class: 'hx-foot' }, h('span', null, 'Sponsored by'), h('b', null, 'SRT'))));
     if (lgSt.err) { root.append(h('div', { class: 'notice' }, 'Data did not load. Check the Firestore rules.')); return root; }
     if (!lgSt.loaded) { root.append(h('div', { class: 'ns-empty' }, 'Loading…')); return root; }
-    if (d.started) {
-      var sin = h('input', { type: 'search', placeholder: 'Search your name to find your matches', value: soSt.q || '' }), sres = h('div', { class: 'lg-mg' });
-      sin.oninput = function () { soSt.q = sin.value; soFill(sres, d); };
-      soFill(sres, d); root.append(h('div', { class: 'lg-card' }, h('h4', null, 'My matches'), sin), sres);
-    }
     var tabs = [['home', 'Register'], ['rounds', 'Fixtures'], ['table', 'Table'], ['stats', 'Stats']]; if (S.canWrite) tabs.push(['manage', 'Manage']);
     var cur = soSt.tab; if (cur === 'manage' && !S.canWrite) cur = 'home';
     var bar = h('div', { class: 'lg-tabs', role: 'tablist' });
